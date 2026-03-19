@@ -1,8 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
+  --font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-serif: "Newsreader", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    --color-primary-blue: #47596F;
+    --color-primary-brown: #48302D;
+    --color-primary-beige: #D8CCBB; 
+    --color-secondary-grey-1: #F4F2F0;
+    --color-secondary-grey-2: #EDEDED;
+    --color-secondary-grey-3: #E1E1E1;
+    --color-black: #000000;
 }
 
 html,
