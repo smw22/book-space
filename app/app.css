@@ -15,7 +15,8 @@
 
 html,
 body {
-  @apply bg-white dark:bg-gray-950;
+  /* Light and dark mode will use the same bg color to support the design of the app */
+  @apply bg-secondary-grey-1 text-black dark:bg-secondary-grey-1 text-black;
 
   @media (prefers-color-scheme: dark) {
     color-scheme: dark;
