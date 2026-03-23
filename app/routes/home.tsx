@@ -133,13 +133,13 @@ function PosterSwiper() {
       className="poster-swiper"
     >
       <SwiperSlide>
-        <img src="/winter-poster.png" alt="Winter Poster" />
+        <img src="/posters/winter-poster.png" alt="Winter Poster" />
       </SwiperSlide>
       <SwiperSlide>
-        <img src="/challenge-poster.png" alt="Challenge Poster" />
+        <img src="/posters/challenge-poster.png" alt="Challenge Poster" />
       </SwiperSlide>
       <SwiperSlide>
-        <img src="/community-poster.png" alt="Community Poster" />
+        <img src="/posters/community-poster.png" alt="Community Poster" />
       </SwiperSlide>
     </Swiper>
   );

@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import type { Route } from "./+types/frontpage";
-import FrontpageFooter from "../components/frontpageFooter";
+import FrontpageFooter from "../components/FrontpageFooter";
 
 export function meta({}: Route.MetaArgs) {
   return [
