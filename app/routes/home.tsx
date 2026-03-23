@@ -96,7 +96,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         <section>
           <div className="flex justify-between py-2">
             <h2 className="font-sans font-semibold text-xl">Short Escapes</h2>
-            <Link to="/short-escapes-books">More &rsaquo;</Link>
+            <Link to="/short-books">More &rsaquo;</Link>
           </div>
           <BookSwiper books={shortBooks} />
         </section>
@@ -106,7 +106,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             <h2 className="font-sans font-semibold text-xl">
               Top 10 of the Decade
             </h2>
-            <Link to="/top10-books">More &rsaquo;</Link>
+            <Link to="/top-books">More &rsaquo;</Link>
           </div>
           <BookSwiper books={topDecadeBooks} />
         </section>
@@ -155,7 +155,22 @@ function BookSwiper({ books }: { books: BookType[] }) {
     >
       {books.map((book) => (
         <SwiperSlide key={book.id}>
-          <img src={book.coverImage.url} alt={`${book.title} cover`} />
+          <Link
+            to={`book/${book.slug}`}
+            className="w-full aspect-2/3 overflow-hidden"
+          >
+            <div className="w-full aspect-2/3 overflow-hidden mb-1">
+              <img
+                src={book.coverImage.url}
+                alt={`${book.title} cover`}
+                loading="lazy"
+                className="w-full h-full object-cover object-top transition-transform duration-300 hover:scale-105"
+              />
+            </div>
+            <h3 className="font-serif text-lg leading-6 line-clamp-2">
+              {book.title}
+            </h3>
+          </Link>
         </SwiperSlide>
       ))}
     </Swiper>

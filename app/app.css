@@ -57,3 +57,12 @@ body {
 .book-swiper .swiper-button-disabled {
   display: none;
 }
+
+.book-swiper {
+  padding-bottom: 10px;
+}
+
+.book-swiper .swiper-scrollbar {
+  position: static !important;
+  margin-top: 10px;
+}
