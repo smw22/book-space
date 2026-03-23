@@ -14,7 +14,7 @@ export async function loader() {
   const popularBooks = await Book.find({
     ratingsCount: { $gte: 500 },
   })
-    .sort({ ratingsCount: -1, rating: -1 })
+    .sort({ rating: -1 })
     .limit(15)
     .lean();
 
@@ -30,14 +30,16 @@ export default function PopularBooks({ loaderData }: Route.ComponentProps) {
       <main className="flex flex-col items-center max-w-5xl mx-auto md:shadow-lg">
         {popularBooks.map((book) => (
           <BookCard
-            key={book.id}
+            key={book._id}
             title={book.title}
             author={book.author[0]}
             rating={book.rating}
             coverImage={
               book.coverImage?.url
                 ? { url: book.coverImage.url }
-                : { url: "/placeholder.png" }
+                : {
+                    url: "https://www.viboitaly.com/images/placeholder-a_1727794775.jpg",
+                  }
             }
             isSaved={false}
           />

@@ -13,7 +13,7 @@ export default function BookCard({
   coverImage,
   isSaved,
 }: Props) {
-  const fullStars = Math.floor(rating);
+  const fullStars = Math.round(rating);
   const emptyStars = 5 - fullStars;
 
   return (
@@ -32,31 +32,34 @@ export default function BookCard({
         >
           {isSaved ? "♥" : "♡"}
         </button>
-
         <h2 className="font-serif font-semibold text-xl line-clamp-2 pr-8">
           {title}
         </h2>
         <p className="text-sm text-gray-800">by {author}</p>
 
         {/* Rating stars */}
-        <div className="flex gap-1">
-          {Array(fullStars)
-            .fill(0)
-            .map((_, i) => (
-              <span className="text-lg" key={`full-${i}`}>
-                ★
-              </span>
-            ))}
-          {Array(emptyStars)
-            .fill(0)
-            .map((_, i) => (
-              <span className="text-lg" key={`empty-${i}`}>
-                ☆
-              </span>
-            ))}
+        <div>
+          <div className="flex gap-1">
+            {Array(fullStars)
+              .fill(0)
+              .map((_, i) => (
+                <span className="text-lg" key={`full-${i}`}>
+                  ★
+                </span>
+              ))}
+            {Array(emptyStars)
+              .fill(0)
+              .map((_, i) => (
+                <span className="text-lg" key={`empty-${i}`}>
+                  ☆
+                </span>
+              ))}
+          </div>
+          <p className="text-sm">{rating.toFixed(1)}</p>
         </div>
 
-        <button className="mt-auto w-32 py-2 border-2 border-primary-brown rounded-lg font-semibold text-sm hover:bg-primary-brown hover:text-white transition-colors">
+        {/* TODO - add functionality to reading mode button */}
+        <button className="mt-auto w-fit py-2 px-4 cursor-pointer border-2 border-primary-brown rounded-lg font-semibold text-sm hover:bg-primary-brown hover:text-white transition-colors">
           Reading mode
         </button>
       </div>
