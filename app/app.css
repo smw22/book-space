@@ -22,3 +22,22 @@ body {
     color-scheme: dark;
   }
 }
+
+.poster-swiper .swiper-pagination {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.poster-swiper .swiper-pagination-bullet {
+  width: 25%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--color-primary-brown);
+  opacity: 0.28;
+}
+
+.poster-swiper .swiper-pagination-bullet-active {
+  background: var(--color-primary-brown);
+  opacity: 1;
+}
