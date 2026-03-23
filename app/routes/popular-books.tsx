@@ -14,7 +14,7 @@ export async function loader() {
   const popularBooks = await Book.find({
     ratingsCount: { $gte: 500 },
   })
-    .sort({ rating: -1 })
+    .sort({ ratingsCount: -1, rating: -1 })
     .limit(15)
     .lean();
 
