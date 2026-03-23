@@ -2,9 +2,28 @@ import type { Route } from "./+types/home";
 
 import { Form, Link } from "react-router";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination, Navigation } from "swiper/modules";
+import {
+  Autoplay,
+  Pagination,
+  Navigation,
+  A11y,
+  Scrollbar,
+} from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
+import "swiper/css/navigation";
+import "swiper/css/scrollbar";
+
+import Book from "../db/models/Book";
+
+type BookType = {
+  id: string;
+  title: string;
+  slug: string;
+  coverImage: { url: string };
+  rating: number;
+  ratingsCount: number;
+};
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -13,45 +32,85 @@ export function meta({}: Route.MetaArgs) {
   ];
 }
 
-export default function Home() {
+export async function loader() {
+  const popularBooks = await Book.find({
+    ratingsCount: { $gte: 500 },
+  })
+    .sort({ ratingsCount: -1, rating: -1 })
+    .limit(10)
+    .lean();
+
+  const shortBooks = await Book.find({
+    pageCount: { $lte: 300 },
+  })
+    .sort({ ratingsCount: -1, rating: -1 })
+    .limit(10)
+    .lean();
+
+  const topDecadeBooks = await Book.find({
+    releaseYear: { $gte: 2016, $lte: 2026 },
+  })
+    .sort({ ratingsCount: -1, rating: -1 })
+    .limit(10)
+    .lean();
+
+  return { popularBooks, shortBooks, topDecadeBooks };
+}
+
+export default function Home({ loaderData }: Route.ComponentProps) {
+  const { popularBooks, shortBooks, topDecadeBooks } = loaderData;
+
   return (
     <main className="mx-auto max-w-5xl p-4">
       <Form>
         <input type="text" name="search" id="search" placeholder="Search..." />
       </Form>
-      <section>
-        <h2 className="font-sans font-semibold text-xl">Discover</h2>
-        <PosterSwiper />
-      </section>
 
-      {/* TODO - Add this section when I add auth and a reading array of books in each user */}
-      {/* <section>
+      <div className="flex flex-col gap-8">
+        <section>
+          <h2 className="font-sans font-semibold text-xl">Discover</h2>
+          <PosterSwiper />
+        </section>
+
+        {/* TODO - Add this section when I add auth and a reading array of books in each user */}
+        {/* <section>
         <h2 className="font-sans font-semibold text-xl">Currently Reading</h2>
         <Link to="/currently-reading-books">More &rsaquo;</Link>
       </section> */}
 
-      {/* TODO - Add this section when I add auth and book preferences in each user */}
-      {/* <section>
+        {/* TODO - Add this section when I add auth and book preferences in each user */}
+        {/* <section>
         <h2 className="font-sans font-semibold text-xl">Recommended</h2>
         <Link to="/recommended-books">More &rsaquo;</Link>
       </section> */}
 
-      <section>
-        <h2 className="font-sans font-semibold text-xl">Popular</h2>
-        <Link to="/popular-books">More &rsaquo;</Link>
-      </section>
+        <section>
+          <div className="flex justify-between py-2">
+            <h2 className="font-sans font-semibold text-xl">Popular</h2>
+            <Link to="/popular-books">More &rsaquo;</Link>
+          </div>
 
-      <section>
-        <h2 className="font-sans font-semibold text-xl">Short Escapes</h2>
-        <Link to="/short-escapes-books">More &rsaquo;</Link>
-      </section>
+          <BookSwiper books={popularBooks} />
+        </section>
 
-      <section>
-        <h2 className="font-sans font-semibold text-xl">
-          Top 10 of the Decade
-        </h2>
-        <Link to="/top10-books">More &rsaquo;</Link>
-      </section>
+        <section>
+          <div className="flex justify-between py-2">
+            <h2 className="font-sans font-semibold text-xl">Short Escapes</h2>
+            <Link to="/short-escapes-books">More &rsaquo;</Link>
+          </div>
+          <BookSwiper books={shortBooks} />
+        </section>
+
+        <section>
+          <div className="flex justify-between py-2">
+            <h2 className="font-sans font-semibold text-xl">
+              Top 10 of the Decade
+            </h2>
+            <Link to="/top10-books">More &rsaquo;</Link>
+          </div>
+          <BookSwiper books={topDecadeBooks} />
+        </section>
+      </div>
     </main>
   );
 }
@@ -59,7 +118,7 @@ export default function Home() {
 function PosterSwiper() {
   return (
     <Swiper
-      modules={[Autoplay, Pagination]}
+      modules={[Autoplay, Pagination, A11y]}
       autoplay={{
         delay: 3500,
         disableOnInteraction: false,
@@ -67,6 +126,7 @@ function PosterSwiper() {
       spaceBetween={16}
       slidesPerView={1}
       pagination={{ clickable: true }}
+      a11y={true}
       className="poster-swiper"
     >
       <SwiperSlide>
@@ -82,18 +142,22 @@ function PosterSwiper() {
   );
 }
 
-function BookSwiper() {
+function BookSwiper({ books }: { books: BookType[] }) {
   return (
     <Swiper
-      modules={[Navigation]}
+      modules={[Navigation, A11y, Scrollbar]}
       spaceBetween={16}
-      slidesPerView={1}
+      slidesPerView={3}
       navigation={true}
+      a11y={true}
+      scrollbar={{ hide: true }}
       className="book-swiper"
     >
-      <SwiperSlide>book 1</SwiperSlide>
-      <SwiperSlide>book 2</SwiperSlide>
-      <SwiperSlide>book 3</SwiperSlide>
+      {books.map((book) => (
+        <SwiperSlide key={book.id}>
+          <img src={book.coverImage.url} alt={`${book.title} cover`} />
+        </SwiperSlide>
+      ))}
     </Swiper>
   );
 }

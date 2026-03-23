@@ -23,6 +23,7 @@ body {
   }
 }
 
+/* SWIPER STYLING */
 .poster-swiper .swiper-pagination {
   display: flex;
   justify-content: center;
@@ -40,4 +41,19 @@ body {
 .poster-swiper .swiper-pagination-bullet-active {
   background: var(--color-primary-brown);
   opacity: 1;
+}
+
+.book-swiper .swiper-button-prev,
+.book-swiper .swiper-button-next {
+  color: var(--color-black);
+  transition: 0.2s ease;
+}
+
+.book-swiper .swiper-button-prev:hover,
+.book-swiper .swiper-button-next:hover {
+  transform: scale(1.10);
+}
+
+.book-swiper .swiper-button-disabled {
+  display: none;
 }
