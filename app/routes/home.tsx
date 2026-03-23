@@ -61,7 +61,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
   const { popularBooks, shortBooks, topDecadeBooks } = loaderData;
 
   return (
-    <main className="mx-auto max-w-5xl p-4">
+    <main className="mx-auto max-w-5xl p-4 shadow-lg">
       <Form>
         <input type="text" name="search" id="search" placeholder="Search..." />
       </Form>

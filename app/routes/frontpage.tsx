@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import type { Route } from "./+types/frontpage";
-import HomeFooter from "~/components/HomeFooter";
+import FrontpageFooter from "../components/frontpageFooter";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -132,7 +132,7 @@ export default function Frontpage() {
       </section>
 
       {/* TODO - replace letters with logos */}
-      <HomeFooter />
+      <FrontpageFooter />
     </main>
   );
 }

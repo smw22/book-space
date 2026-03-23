@@ -1,4 +1,4 @@
-export default function HomeFooter() {
+export default function FrontpageFooter() {
   return (
     <footer className="border-t border-primary-brown w-full text-center pt-4 pb-1 font-serif">
       <div className="flex justify-center gap-8 mb-4">
