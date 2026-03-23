@@ -1,4 +1,7 @@
+import { Link } from "react-router";
+
 type Props = {
+  id: string;
   title: string;
   author: string;
   rating: number;
@@ -7,6 +10,7 @@ type Props = {
 };
 
 export default function BookCard({
+  id,
   title,
   author,
   rating,
@@ -59,9 +63,12 @@ export default function BookCard({
         </div>
 
         {/* TODO - add functionality to reading mode button */}
-        <button className="mt-auto w-fit py-2 px-4 cursor-pointer border-2 border-primary-brown rounded-lg font-semibold text-sm hover:bg-primary-brown hover:text-white transition-colors">
-          Reading mode
-        </button>
+        <Link
+          to={`/book/${id}`}
+          className="mt-auto w-fit py-2 px-4 cursor-pointer border-2 border-primary-brown rounded-lg font-semibold text-sm hover:bg-primary-brown hover:text-white transition-colors"
+        >
+          Book details
+        </Link>
       </div>
     </div>
   );

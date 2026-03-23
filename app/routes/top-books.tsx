@@ -11,8 +11,11 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export async function loader() {
+  const currentYear = new Date().getUTCFullYear();
+  const startYear = currentYear - 9;
+
   const topDecadeBooks = await Book.find({
-    releaseYear: { $gte: 2016, $lte: 2026 },
+    releaseYear: { $gte: startYear, $lte: currentYear },
   })
     .sort({ rating: -1 })
     .limit(10)
@@ -28,21 +31,24 @@ export default function TopDecadeBooks({ loaderData }: Route.ComponentProps) {
     <>
       <HomeHeader title="Top 10 of the Decade" />
       <main className="flex flex-col items-center max-w-5xl mx-auto md:shadow-lg">
-        {topDecadeBooks.map((book) => (
-          <BookCard
-            key={book._id}
-            title={book.title}
-            author={book.author[0]}
-            rating={book.rating}
-            coverImage={
-              book.coverImage?.url
-                ? { url: book.coverImage.url }
-                : {
-                    url: "https://www.viboitaly.com/images/placeholder-a_1727794775.jpg",
-                  }
-            }
-            isSaved={false}
-          />
+        {topDecadeBooks.map((book, index) => (
+          <div className="w-full">
+            <h2 className="px-4 font-semibold text-xl">#{index + 1}</h2>
+            <BookCard
+              key={book._id}
+              title={book.title}
+              author={book.author[0]}
+              rating={book.rating}
+              coverImage={
+                book.coverImage?.url
+                  ? { url: book.coverImage.url }
+                  : {
+                      url: "https://www.viboitaly.com/images/placeholder-a_1727794775.jpg",
+                    }
+              }
+              isSaved={false}
+            />
+          </div>
         ))}
       </main>
     </>

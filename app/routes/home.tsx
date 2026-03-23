@@ -47,8 +47,11 @@ export async function loader() {
     .limit(10)
     .lean();
 
+  const currentYear = new Date().getUTCFullYear();
+  const startYear = currentYear - 9;
+
   const topDecadeBooks = await Book.find({
-    releaseYear: { $gte: 2016, $lte: 2026 },
+    releaseYear: { $gte: startYear, $lte: currentYear },
   })
     .sort({ ratingsCount: -1, rating: -1 })
     .limit(10)
