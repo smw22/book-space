@@ -1,3 +1,4 @@
+import { Bookmark, BookmarkCheck, Star } from "lucide-react";
 import { Link } from "react-router";
 
 type Props = {
@@ -34,7 +35,7 @@ export default function BookCard({
           className="absolute top-0 right-0 text-2xl text-primary-brown hover:scale-110 transition-transform"
           aria-label={isSaved ? "Remove from saved" : "Save book"}
         >
-          {isSaved ? "♥" : "♡"}
+          {isSaved ? <BookmarkCheck /> : <Bookmark />}
         </button>
         <h2 className="font-serif font-semibold text-xl line-clamp-2 pr-8">
           {title}
@@ -48,14 +49,14 @@ export default function BookCard({
               .fill(0)
               .map((_, i) => (
                 <span className="text-lg" key={`full-${i}`}>
-                  ★
+                  <Star fill="primary-brown" />
                 </span>
               ))}
             {Array(emptyStars)
               .fill(0)
               .map((_, i) => (
                 <span className="text-lg" key={`empty-${i}`}>
-                  ☆
+                  <Star />
                 </span>
               ))}
           </div>
@@ -64,7 +65,7 @@ export default function BookCard({
 
         {/* TODO - add functionality to reading mode button */}
         <Link
-          to={`/book/${id}`}
+          to={`/home/book/${id}`}
           className="mt-auto w-fit py-2 px-4 cursor-pointer border-2 border-primary-brown rounded-lg font-semibold text-sm hover:bg-primary-brown hover:text-white transition-colors"
         >
           Book details

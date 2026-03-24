@@ -8,6 +8,14 @@ import {
   AccordionTrigger,
 } from "../components/ui/accordion";
 import BookSwiper from "~/components/BookSwiper";
+import {
+  Bookmark,
+  BookmarkCheck,
+  BookOpenText,
+  ChevronLeft,
+  Sparkles,
+  Star,
+} from "lucide-react";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -34,6 +42,7 @@ export async function loader({ params }: Route.LoaderArgs) {
     id: book._id.toString(),
   }));
 
+  // TODO - Make this logic a bit more specific, find 2 or more genres that match
   const similarBooksRaw = await BookModel.find({
     genres: { $in: book.genres },
     _id: { $ne: book._id },
@@ -67,18 +76,11 @@ export default function Book({ loaderData }: Route.ComponentProps) {
   return (
     <main className="max-w-5xl mx-auto p-4 md:shadow-lg">
       <div className="flex items-center justify-between mb-4">
-        <button
-          onClick={() => navigate(-1)}
-          className="text-3xl leading-none px-1"
-          aria-label="Go back"
-        >
-          &lsaquo;
+        <button onClick={() => navigate(-1)} aria-label="Go back">
+          <ChevronLeft />
         </button>
-        <button
-          className="text-xl leading-none px-1"
-          aria-label={isSaved ? "Remove from saved" : "Save book"}
-        >
-          {isSaved ? "♥" : "♡"}
+        <button aria-label={isSaved ? "Remove from saved" : "Save book"}>
+          {isSaved ? <BookmarkCheck /> : <Bookmark />}
         </button>
       </div>
 
@@ -121,21 +123,29 @@ export default function Book({ loaderData }: Route.ComponentProps) {
 
       <section className="py-3">
         <div className="flex items-center justify-evenly md:justify-center md:gap-8">
-          <span>☆ {book.rating.toFixed(1)}</span>
+          <span className="flex gap-1">
+            <Star /> {book.rating.toFixed(1)}
+          </span>
           <span className="text-black/30">|</span>
-          <span>✨ {book.genres?.[0]}</span>
+          <span className="flex gap-1">
+            <Sparkles />
+            {book.genres?.[0]}
+          </span>
           <span className="text-black/30">|</span>
-          <span>▦ {book.ratingsCount}</span>
+          <span className="flex gap-1">
+            <BookOpenText />
+            {book.ratingsCount}
+          </span>
         </div>
       </section>
 
       <section className="pt-3 mb-4">
         <Accordion type="single" collapsible defaultValue="item-1">
           <AccordionItem value="item-1">
-            <AccordionTrigger className="items-start gap-3 py-0">
+            <AccordionTrigger className="items-start gap-3 py-0 group underline">
               <div className="min-w-0 flex-1 text-left">
                 <p className="text-sm font-semibold">Description</p>
-                <p className="mt-1 line-clamp-2 text-sm font-normal text-black/80">
+                <p className="mt-1 line-clamp-2 text-sm font-normal text-black/80 group-aria-expanded:hidden">
                   {book.description || "No description available."}
                 </p>
               </div>
@@ -164,6 +174,8 @@ export default function Book({ loaderData }: Route.ComponentProps) {
         </div>
         <BookSwiper books={similarBooks} />
       </section>
+
+      {/* TODO - Add reviews section when I add reviews to the database */}
     </main>
   );
 }

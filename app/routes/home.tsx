@@ -7,6 +7,7 @@ import "swiper/css";
 import "swiper/css/pagination";
 import BookSwiper from "../components/BookSwiper";
 import Book from "../db/models/Book";
+import { ChevronRight } from "lucide-react";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -88,7 +89,9 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         <section>
           <div className="flex justify-between py-2">
             <h2 className="font-sans font-semibold text-xl">Popular</h2>
-            <Link to="/popular-books">More &rsaquo;</Link>
+            <Link className="flex gap-1" to="/popular-books">
+              More <ChevronRight />
+            </Link>
           </div>
 
           <BookSwiper books={popularBooks} />
@@ -97,7 +100,9 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         <section>
           <div className="flex justify-between py-2">
             <h2 className="font-sans font-semibold text-xl">Short Escapes</h2>
-            <Link to="/short-books">More &rsaquo;</Link>
+            <Link className="flex gap-1" to="/short-books">
+              More <ChevronRight />
+            </Link>
           </div>
           <BookSwiper books={shortBooks} />
         </section>
@@ -107,7 +112,9 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             <h2 className="font-sans font-semibold text-xl">
               Top 10 of the Decade
             </h2>
-            <Link to="/top-books">More &rsaquo;</Link>
+            <Link className="flex gap-1" to="/top-books">
+              More <ChevronRight />
+            </Link>
           </div>
           <BookSwiper books={topDecadeBooks} />
         </section>
