@@ -1,6 +1,6 @@
 import type { Route } from "./+types/home";
 
-import { Form, Link } from "react-router";
+import { Form, Link, Outlet } from "react-router";
 import { Swiper, SwiperSlide } from "swiper/react";
 import {
   Autoplay,
@@ -33,29 +33,44 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export async function loader() {
-  const popularBooks = await Book.find({
+  const popularBooksRaw = await Book.find({
     ratingsCount: { $gte: 500 },
   })
     .sort({ ratingsCount: -1, rating: -1 })
     .limit(10)
     .lean();
 
-  const shortBooks = await Book.find({
+  const popularBooks = popularBooksRaw.map((book) => ({
+    ...book,
+    id: book._id.toString(),
+  }));
+
+  const shortBooksRaw = await Book.find({
     pageCount: { $lte: 300 },
   })
     .sort({ ratingsCount: -1, rating: -1 })
     .limit(10)
     .lean();
 
+  const shortBooks = shortBooksRaw.map((book) => ({
+    ...book,
+    id: book._id.toString(),
+  }));
+
   const currentYear = new Date().getUTCFullYear();
   const startYear = currentYear - 9;
 
-  const topDecadeBooks = await Book.find({
+  const topDecadeBooksRaw = await Book.find({
     releaseYear: { $gte: startYear, $lte: currentYear },
   })
     .sort({ ratingsCount: -1, rating: -1 })
     .limit(10)
     .lean();
+
+  const topDecadeBooks = topDecadeBooksRaw.map((book) => ({
+    ...book,
+    id: book._id.toString(),
+  }));
 
   return { popularBooks, shortBooks, topDecadeBooks };
 }
@@ -114,6 +129,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           <BookSwiper books={topDecadeBooks} />
         </section>
       </div>
+      <Outlet />
     </main>
   );
 }
@@ -159,7 +175,7 @@ function BookSwiper({ books }: { books: BookType[] }) {
       {books.map((book) => (
         <SwiperSlide key={book.id}>
           <Link
-            to={`book/${book.slug}`}
+            to={`book/${book.id}`}
             className="w-full aspect-2/3 overflow-hidden"
           >
             <div className="w-full aspect-2/3 overflow-hidden mb-1">
