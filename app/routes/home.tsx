@@ -20,7 +20,7 @@ type BookType = {
   id: string;
   title: string;
   slug: string;
-  coverImage: { url: string };
+  coverImage?: { url: string } | null;
   rating: number;
   ratingsCount: number;
 };
@@ -180,7 +180,10 @@ function BookSwiper({ books }: { books: BookType[] }) {
           >
             <div className="w-full aspect-2/3 overflow-hidden mb-1">
               <img
-                src={book.coverImage.url}
+                src={
+                  book.coverImage?.url ||
+                  "https://www.viboitaly.com/images/placeholder-a_1727794775.jpg"
+                }
                 alt={`${book.title} cover`}
                 loading="lazy"
                 className="w-full h-full object-cover object-top transition-transform duration-300 hover:scale-105"

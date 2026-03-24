@@ -17,7 +17,12 @@ export async function loader() {
     .limit(15)
     .lean();
 
-  return { shortBooks };
+  return {
+    shortBooks: shortBooks.map((book) => ({
+      ...book,
+      id: book._id.toString(),
+    })),
+  };
 }
 
 export default function ShortBooks({ loaderData }: Route.ComponentProps) {
@@ -29,7 +34,8 @@ export default function ShortBooks({ loaderData }: Route.ComponentProps) {
       <main className="flex flex-col items-center max-w-5xl mx-auto md:shadow-lg">
         {shortBooks.map((book) => (
           <BookCard
-            key={book._id}
+            key={book.id}
+            id={book.id}
             title={book.title}
             author={book.author[0]}
             rating={book.rating}

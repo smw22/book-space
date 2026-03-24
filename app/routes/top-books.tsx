@@ -21,7 +21,12 @@ export async function loader() {
     .limit(10)
     .lean();
 
-  return { topDecadeBooks };
+  return {
+    topDecadeBooks: topDecadeBooks.map((book) => ({
+      ...book,
+      id: book._id.toString(),
+    })),
+  };
 }
 
 export default function TopDecadeBooks({ loaderData }: Route.ComponentProps) {
@@ -35,7 +40,8 @@ export default function TopDecadeBooks({ loaderData }: Route.ComponentProps) {
           <div className="w-full">
             <h2 className="px-4 font-semibold text-xl">#{index + 1}</h2>
             <BookCard
-              key={book._id}
+              key={book.id}
+              id={book.id}
               title={book.title}
               author={book.author[0]}
               rating={book.rating}

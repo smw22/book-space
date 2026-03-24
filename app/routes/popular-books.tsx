@@ -18,7 +18,12 @@ export async function loader() {
     .limit(15)
     .lean();
 
-  return { popularBooks };
+  return {
+    popularBooks: popularBooks.map((book) => ({
+      ...book,
+      id: book._id.toString(),
+    })),
+  };
 }
 
 export default function PopularBooks({ loaderData }: Route.ComponentProps) {
@@ -30,7 +35,8 @@ export default function PopularBooks({ loaderData }: Route.ComponentProps) {
       <main className="flex flex-col items-center max-w-5xl mx-auto md:shadow-lg">
         {popularBooks.map((book) => (
           <BookCard
-            key={book._id}
+            key={book.id}
+            id={book.id}
             title={book.title}
             author={book.author[0]}
             rating={book.rating}
