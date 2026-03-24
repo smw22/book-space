@@ -74,7 +74,7 @@ export default function Book({ loaderData }: Route.ComponentProps) {
   const { book, isSaved, authorBooks, similarBooks } = loaderData;
 
   return (
-    <main className="max-w-5xl mx-auto p-4 md:shadow-lg">
+    <>
       <div className="flex items-center justify-between mb-4">
         <button
           onClick={() => navigate(-1)}
@@ -183,6 +183,6 @@ export default function Book({ loaderData }: Route.ComponentProps) {
       </section>
 
       {/* TODO - Add reviews section when I add reviews to the database */}
-    </main>
+    </>
   );
 }

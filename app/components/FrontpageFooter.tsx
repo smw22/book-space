@@ -20,6 +20,7 @@ export default function FrontpageFooter() {
         </div>
       </div>
       <div className="flex justify-center">
+        {/* TODO - replace letters with logos */}
         <ul className="flex gap-4">
           <li className="text-sm p-1 border rounded-full">In</li>
           <li className="text-sm p-1 border rounded-full">Di</li>

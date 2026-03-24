@@ -31,7 +31,7 @@ export default function ShortBooks({ loaderData }: Route.ComponentProps) {
   return (
     <>
       <HomeHeader title="Short Escapes" />
-      <main className="flex flex-col items-center max-w-5xl mx-auto md:shadow-lg">
+      <div className="flex flex-col items-center">
         {shortBooks.map((book) => (
           <BookCard
             key={book.id}
@@ -49,7 +49,7 @@ export default function ShortBooks({ loaderData }: Route.ComponentProps) {
             isSaved={false}
           />
         ))}
-      </main>
+      </div>
     </>
   );
 }

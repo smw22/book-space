@@ -35,7 +35,7 @@ export default function TopDecadeBooks({ loaderData }: Route.ComponentProps) {
   return (
     <>
       <HomeHeader title="Top 10 of the Decade" />
-      <main className="flex flex-col items-center max-w-5xl mx-auto md:shadow-lg">
+      <div className="flex flex-col items-center">
         {topDecadeBooks.map((book, index) => (
           <div className="w-full">
             <h2 className="px-4 font-semibold text-xl">#{index + 1}</h2>
@@ -56,7 +56,7 @@ export default function TopDecadeBooks({ loaderData }: Route.ComponentProps) {
             />
           </div>
         ))}
-      </main>
+      </div>
     </>
   );
 }

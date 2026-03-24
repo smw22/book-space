@@ -32,7 +32,7 @@ export default function PopularBooks({ loaderData }: Route.ComponentProps) {
   return (
     <>
       <HomeHeader title="Popular" />
-      <main className="flex flex-col items-center max-w-5xl mx-auto md:shadow-lg">
+      <div className="flex flex-col items-center">
         {popularBooks.map((book) => (
           <BookCard
             key={book.id}
@@ -50,7 +50,7 @@ export default function PopularBooks({ loaderData }: Route.ComponentProps) {
             isSaved={false}
           />
         ))}
-      </main>
+      </div>
     </>
   );
 }

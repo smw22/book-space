@@ -9,6 +9,7 @@ import BookSwiper from "../../components/BookSwiper";
 
 import { ChevronRight } from "lucide-react";
 import Book from "../../db/models/Book";
+import NavigationFooter from "~/components/NavigationFooter";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -64,7 +65,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
   const { popularBooks, shortBooks, topDecadeBooks } = loaderData;
 
   return (
-    <main className="mx-auto max-w-5xl p-4 shadow-lg">
+    <>
       <Form>
         <input type="text" name="search" id="search" placeholder="Search..." />
       </Form>
@@ -90,7 +91,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         <section>
           <div className="flex justify-between py-2">
             <h2 className="font-sans font-semibold text-xl">Popular</h2>
-            <Link className="flex gap-1" to="/popular-books">
+            <Link className="flex gap-1" to="/home/popular-books">
               More <ChevronRight />
             </Link>
           </div>
@@ -101,7 +102,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         <section>
           <div className="flex justify-between py-2">
             <h2 className="font-sans font-semibold text-xl">Short Escapes</h2>
-            <Link className="flex gap-1" to="/short-books">
+            <Link className="flex gap-1" to="/home/short-books">
               More <ChevronRight />
             </Link>
           </div>
@@ -113,14 +114,16 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             <h2 className="font-sans font-semibold text-xl">
               Top 10 of the Decade
             </h2>
-            <Link className="flex gap-1" to="/top-books">
+            <Link className="flex gap-1" to="/home/top-books">
               More <ChevronRight />
             </Link>
           </div>
           <BookSwiper books={topDecadeBooks} />
         </section>
       </div>
-    </main>
+
+      <NavigationFooter />
+    </>
   );
 }
 
