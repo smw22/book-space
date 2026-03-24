@@ -5,9 +5,10 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination, A11y } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
-import BookSwiper from "../components/BookSwiper";
-import Book from "../db/models/Book";
+import BookSwiper from "../../components/BookSwiper";
+
 import { ChevronRight } from "lucide-react";
+import Book from "../../db/models/Book";
 
 export function meta({}: Route.MetaArgs) {
   return [

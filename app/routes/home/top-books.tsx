@@ -1,6 +1,6 @@
-import Book from "../db/models/Book";
-import BookCard from "../components/BookCard";
-import HomeHeader from "../components/Homeheader";
+import Book from "../../db/models/Book";
+import BookCard from "../../components/BookCard";
+import HomeHeader from "../../components/Homeheader";
 import type { Route } from "./+types/top-books";
 
 export function meta({}: Route.MetaArgs) {

@@ -1,39 +1,38 @@
-import Book from "../db/models/Book";
-import BookCard from "../components/BookCard";
-import HomeHeader from "../components/Homeheader";
-import type { Route } from "./+types/popular-books";
+import Book from "../../db/models/Book";
+import BookCard from "../../components/BookCard";
+import HomeHeader from "../../components/Homeheader";
+import type { Route } from "./+types/short-books";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "Popular Books page" },
-    { name: "description", content: "Welcome to the popular books page!" },
+    { title: "Short Books page" },
+    { name: "description", content: "Welcome to the short books page!" },
   ];
 }
 
 export async function loader() {
-  const popularBooks = await Book.find({
-    ratingsCount: { $gte: 500 },
+  const shortBooks = await Book.find({
+    pageCount: { $lte: 300 },
   })
-    .sort({ ratingsCount: -1, rating: -1 })
     .limit(15)
     .lean();
 
   return {
-    popularBooks: popularBooks.map((book) => ({
+    shortBooks: shortBooks.map((book) => ({
       ...book,
       id: book._id.toString(),
     })),
   };
 }
 
-export default function PopularBooks({ loaderData }: Route.ComponentProps) {
-  const { popularBooks } = loaderData;
+export default function ShortBooks({ loaderData }: Route.ComponentProps) {
+  const { shortBooks } = loaderData;
 
   return (
     <>
-      <HomeHeader title="Popular" />
+      <HomeHeader title="Short Escapes" />
       <main className="flex flex-col items-center max-w-5xl mx-auto md:shadow-lg">
-        {popularBooks.map((book) => (
+        {shortBooks.map((book) => (
           <BookCard
             key={book.id}
             id={book.id}

@@ -1,12 +1,12 @@
 import { Link, useNavigate } from "react-router";
 import type { Route } from "./+types/book";
-import BookModel from "../db/models/Book";
+import BookModel from "../../db/models/Book";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "../components/ui/accordion";
+} from "../../components/ui/accordion";
 import BookSwiper from "~/components/BookSwiper";
 import {
   Bookmark,
@@ -76,10 +76,17 @@ export default function Book({ loaderData }: Route.ComponentProps) {
   return (
     <main className="max-w-5xl mx-auto p-4 md:shadow-lg">
       <div className="flex items-center justify-between mb-4">
-        <button onClick={() => navigate(-1)} aria-label="Go back">
+        <button
+          onClick={() => navigate(-1)}
+          aria-label="Go back"
+          className="cursor-pointer"
+        >
           <ChevronLeft />
         </button>
-        <button aria-label={isSaved ? "Remove from saved" : "Save book"}>
+        <button
+          className="cursor-pointer"
+          aria-label={isSaved ? "Remove from saved" : "Save book"}
+        >
           {isSaved ? <BookmarkCheck /> : <Bookmark />}
         </button>
       </div>
