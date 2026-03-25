@@ -1,0 +1,162 @@
+import { Search as SearchIcon } from "lucide-react";
+import { Form, NavLink, Outlet, useNavigation, useSubmit } from "react-router";
+import Book from "../../../db/models/Book";
+import type { Route } from "./+types/searchLayout";
+import { useEffect, useState } from "react";
+import BookCard from "~/components/BookCard";
+
+export function meta({}: Route.MetaArgs) {
+  return [
+    { title: "Search Books page" },
+    { name: "description", content: "Welcome to the search books page!" },
+  ];
+}
+
+export async function loader({ request }: Route.LoaderArgs) {
+  const url = new URL(request.url);
+  const q = url.searchParams.get("q")?.trim() || "";
+
+  const filter = q
+    ? {
+        $or: [
+          { title: { $regex: q, $options: "i" } },
+          { author: { $regex: q, $options: "i" } },
+        ],
+      }
+    : {};
+
+  const booksRaw = await Book.find({
+    ...filter,
+  })
+    .limit(15)
+    .lean();
+
+  const books = booksRaw.map((book) => ({
+    ...book,
+    id: book._id.toString(),
+  }));
+
+  return { q, books };
+}
+
+export default function Search({ loaderData }: Route.ComponentProps) {
+  const { q, books } = loaderData;
+  const submit = useSubmit();
+  const navigation = useNavigation();
+  const isLoading = navigation.state !== "idle";
+
+  const [query, setQuery] = useState(q || "");
+
+  const hasQuery = query.trim().length > 1;
+
+  useEffect(() => {
+    setQuery(q || "");
+  }, [q]);
+
+  return (
+    <>
+      <Form
+        role="search"
+        onChange={(e) => {
+          const isFirstSearch = q === null;
+          submit(e.currentTarget, {
+            replace: !isFirstSearch,
+          });
+        }}
+        className="w-full"
+      >
+        <label htmlFor="q" className="sr-only">
+          Search books
+        </label>
+
+        <div className="flex h-12 w-full items-center gap-2 rounded-2xl border-2 border-primary-brown bg-secondary-grey-1 px-3">
+          <input
+            aria-label="Search books"
+            id="q"
+            name="q"
+            type="search"
+            onChange={(e) => setQuery(e.currentTarget.value)}
+            placeholder="Search..."
+            value={query}
+            className="flex-1 min-w-0 bg-transparent text-xl placeholder:text-black/45 outline-none"
+          />
+
+          <button
+            aria-label="Search"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-primary-brown"
+          >
+            <SearchIcon size={22} />
+          </button>
+        </div>
+      </Form>
+
+      {!hasQuery && (
+        <>
+          <div>
+            <div className="my-4 grid w-full grid-cols-2 rounded-xl border-2 border-primary-brown bg-secondary-grey-1 p-0.5">
+              <NavLink
+                to="."
+                end
+                className={({ isActive }) =>
+                  `rounded-lg px-4 py-1 text-center text-xl transition-colors ${
+                    isActive
+                      ? "bg-primary-brown text-secondary-grey-1"
+                      : "text-primary-brown hover:bg-primary-brown/10"
+                  }`
+                }
+              >
+                Genres
+              </NavLink>
+              <NavLink
+                to="filters"
+                className={({ isActive }) =>
+                  `rounded-lg px-4 py-1 text-center text-xl transition-colors ${
+                    isActive
+                      ? "bg-primary-brown text-secondary-grey-1"
+                      : "text-primary-brown hover:bg-primary-brown/10"
+                  }`
+                }
+              >
+                Filters
+              </NavLink>
+            </div>
+
+            <Outlet />
+          </div>
+        </>
+      )}
+
+      {hasQuery && (
+        <div className="my-6">
+          {isLoading && <p className="text-center">Loading...</p>}
+          {!isLoading && books.length === 0 && (
+            <p className="text-center">No books found for "{q}"</p>
+          )}
+          {!isLoading && books.length > 0 && (
+            <ul>
+              {books.map((book) => (
+                <li key={book.id}>
+                  <BookCard
+                    key={book.id}
+                    id={book.id}
+                    title={book.title}
+                    author={book.author[0]}
+                    rating={book.rating}
+                    coverImage={
+                      book.coverImage?.url
+                        ? { url: book.coverImage.url }
+                        : {
+                            url: "https://www.viboitaly.com/images/placeholder-a_1727794775.jpg",
+                          }
+                    }
+                    isSaved={false}
+                  />
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+    </>
+  );
+}
