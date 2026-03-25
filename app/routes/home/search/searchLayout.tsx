@@ -38,6 +38,7 @@ export async function loader({ request }: Route.LoaderArgs) {
       }
     : {};
 
+  // TODO - Add checks to ensure that the release year and page count filters are valid numbers before using them in the query.
   const moodFilter = moods.length > 0 ? { moods: { $in: moods } } : {};
   const releaseBeforeFilter = releaseBefore
     ? { releaseYear: { $lte: parseInt(releaseBefore) } }

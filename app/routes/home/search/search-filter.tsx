@@ -24,7 +24,7 @@ export default function SearchFilter() {
   const q = searchParams.get("q") ?? "";
 
   return (
-    <Form method="get" role="search">
+    <Form key={searchParams.toString()} method="get" role="search">
       {/* To hide the filters section if there is a search query */}
       <input type="hidden" name="q" value={q} />
 
@@ -43,6 +43,7 @@ export default function SearchFilter() {
                     type="checkbox"
                     name="moods"
                     value={mood}
+                    defaultChecked={searchParams.getAll("moods").includes(mood)}
                   />
                   <label htmlFor={mood} className="ml-2 text-sm">
                     {mood.charAt(0).toUpperCase() + mood.slice(1)}
@@ -164,8 +165,9 @@ export default function SearchFilter() {
         >
           Apply Filters
         </button>
+        {/* TODO - wrap form fields in a react hook at then clear filters by resetting their values to default */}
         <div className="font-sans font-semibold bg-secondary-grey-3 text-black px-4 py-2 rounded w-full md:w-fit text-center">
-          <Link to="/home/search/filters">Clear Filters</Link>
+          <Link to="/home/search">Clear Filters</Link>
         </div>
       </div>
     </Form>
