@@ -38,6 +38,13 @@ const genres = [
   },
 ];
 
+export function meta({}: Route.MetaArgs) {
+  return [
+    { title: "Search Books page" },
+    { name: "description", content: "Welcome to the search books page!" },
+  ];
+}
+
 export async function loader({ request }: Route.LoaderArgs) {
   const url = new URL(request.url);
   const q = url.searchParams.get("q")?.trim() || "";
@@ -138,7 +145,7 @@ export default function Search({ loaderData }: Route.ComponentProps) {
               <div className="grid grid-cols-2 gap-4">
                 {genres.map((genre) => (
                   <Link
-                    to={`/home/search?genre=${genre.title.toLowerCase()}`}
+                    to={`/home/books/${genre.title.toLowerCase()}`}
                     key={genre.title}
                   >
                     <button

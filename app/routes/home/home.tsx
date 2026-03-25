@@ -98,7 +98,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         <section>
           <div className="flex justify-between py-2">
             <h2 className="font-sans font-semibold text-xl">Popular</h2>
-            <Link className="flex gap-1" to="/home/popular-books">
+            <Link className="flex gap-1" to="/home/books/popular">
               More <ChevronRight />
             </Link>
           </div>
@@ -109,7 +109,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         <section>
           <div className="flex justify-between py-2">
             <h2 className="font-sans font-semibold text-xl">Short Escapes</h2>
-            <Link className="flex gap-1" to="/home/short-books">
+            <Link className="flex gap-1" to="/home/books/short">
               More <ChevronRight />
             </Link>
           </div>
@@ -121,7 +121,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             <h2 className="font-sans font-semibold text-xl">
               Top 10 of the Decade
             </h2>
-            <Link className="flex gap-1" to="/home/top-books">
+            <Link className="flex gap-1" to="/home/books/top">
               More <ChevronRight />
             </Link>
           </div>

@@ -14,7 +14,7 @@ export default function HomeHeader({ title }: { title: string }) {
         <ChevronLeft />
       </button>
       <h1 className="absolute left-1/2 -translate-x-1/2 font-sans font-semibold text-xl">
-        {title}
+        {title.charAt(0).toUpperCase() + title.slice(1)}
       </h1>
     </header>
   );
