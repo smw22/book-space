@@ -1,13 +1,13 @@
 import type { Route } from "./+types/home";
 
-import { Form, Link } from "react-router";
+import { Link } from "react-router";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination, A11y } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import BookSwiper from "../../components/BookSwiper";
 
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Search } from "lucide-react";
 import Book from "../../db/models/Book";
 import NavigationFooter from "~/components/NavigationFooter";
 
@@ -66,9 +66,16 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 
   return (
     <>
-      <Form>
-        <input type="text" name="search" id="search" placeholder="Search..." />
-      </Form>
+      <div className="my-2 w-full">
+        <Link
+          to="/home/search"
+          aria-label="Go to search page"
+          className="flex w-full items-center justify-between rounded-xl border-2 border-primary-brown bg-secondary-grey-1 px-4 py-2.5 text-base text-black/45 transition-colors hover:bg-primary-brown/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-brown"
+        >
+          <span>Search...</span>
+          <Search size={20} className="text-primary-brown" />
+        </Link>
+      </div>
 
       <div className="flex flex-col gap-8">
         <section>

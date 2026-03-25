@@ -9,5 +9,6 @@ export default [
     route("home/short-books", "routes/home/short-books.tsx"),
     route("home/top-books", "routes/home/top-books.tsx"),
     route("home/book/:bookId", "routes/home/book.tsx"),
+    route("home/search", "routes/home/search.tsx"),
   ]),
 ] satisfies RouteConfig;
