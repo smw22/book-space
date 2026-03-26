@@ -54,7 +54,7 @@ export default function ShortBooks({ loaderData }: Route.ComponentProps) {
               book.coverImage?.url
                 ? { url: book.coverImage.url }
                 : {
-                    url: "https://www.viboitaly.com/images/placeholder-a_1727794775.jpg",
+                    url: "https://placehold.net/400x600.png",
                   }
             }
             isSaved={false}

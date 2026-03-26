@@ -128,8 +128,6 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           <BookSwiper books={topDecadeBooks} />
         </section>
       </div>
-
-      <NavigationFooter />
     </>
   );
 }

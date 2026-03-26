@@ -35,8 +35,7 @@ export default function BookSwiper({ books }: { books: BookType[] }) {
             <div className="w-full aspect-2/3 overflow-hidden mb-1">
               <img
                 src={
-                  book.coverImage?.url ||
-                  "https://www.viboitaly.com/images/placeholder-a_1727794775.jpg"
+                  book.coverImage?.url || "https://placehold.net/400x600.png"
                 }
                 alt={`${book.title} cover`}
                 loading="lazy"

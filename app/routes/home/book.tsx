@@ -102,10 +102,7 @@ export default function Book({ loaderData }: Route.ComponentProps) {
 
       <section className="flex flex-col items-center border-b border-black/80 pb-4">
         <img
-          src={
-            book.coverImage?.url ||
-            "https://www.viboitaly.com/images/placeholder-a_1727794775.jpg"
-          }
+          src={book.coverImage?.url || "https://placehold.net/400x600.png"}
           alt={`Cover of ${book.title}`}
           className="w-44 h-64 object-cover rounded-md shadow-sm"
         />
