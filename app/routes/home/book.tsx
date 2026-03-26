@@ -142,7 +142,7 @@ export default function Book({ loaderData }: Route.ComponentProps) {
         >
           <ChevronLeft />
         </button>
-        <Form method="post" action="/profile/save-book">
+        <fetcher.Form method="post" action="/profile/save-book">
           <input type="hidden" name="bookId" value={book.id} />
           <button
             type="submit"
@@ -151,7 +151,7 @@ export default function Book({ loaderData }: Route.ComponentProps) {
           >
             {isSaved ? <Bookmark fill="black" /> : <Bookmark />}
           </button>
-        </Form>
+        </fetcher.Form>
       </div>
 
       <section className="flex flex-col items-center border-b border-black/80 pb-4">

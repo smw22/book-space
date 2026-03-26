@@ -1,5 +1,4 @@
 import type { Route } from "./+types/save-book";
-import { redirect } from "react-router";
 import { requireUser } from "~/services/auth.server";
 import User from "~/db/models/User";
 
@@ -21,5 +20,5 @@ export async function action({ request }: Route.ActionArgs) {
     [isAlreadySaved ? "$pull" : "$addToSet"]: { savedBooks: bookId },
   });
 
-  return redirect(request.headers.get("referer") || "/home");
+  return { success: true, saved: !isAlreadySaved, bookId };
 }

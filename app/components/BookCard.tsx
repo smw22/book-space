@@ -1,5 +1,5 @@
 import { Bookmark, Star } from "lucide-react";
-import { Form, Link } from "react-router";
+import { Form, Link, useFetcher } from "react-router";
 
 type Props = {
   id: string;
@@ -21,6 +21,8 @@ export default function BookCard({
   const fullStars = Math.round(rating);
   const emptyStars = 5 - fullStars;
 
+  const fetcher = useFetcher();
+
   return (
     <div className="w-full max-w-3xl flex gap-4 p-4">
       <img
@@ -30,7 +32,7 @@ export default function BookCard({
       />
 
       <div className="flex-1 flex flex-col gap-2 relative">
-        <Form
+        <fetcher.Form
           method="post"
           action="/profile/save-book"
           className="absolute top-0 right-0"
@@ -43,7 +45,7 @@ export default function BookCard({
           >
             {isSaved ? <Bookmark fill="black" /> : <Bookmark />}
           </button>
-        </Form>
+        </fetcher.Form>
         <h2 className="font-serif font-semibold text-xl line-clamp-2 pr-8">
           {title}
         </h2>
