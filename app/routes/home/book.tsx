@@ -16,6 +16,7 @@ import {
   Sparkles,
   Star,
   ThumbsUp,
+  Trash2,
 } from "lucide-react";
 import { requireUser } from "~/services/auth.server";
 import User from "~/db/models/User";
@@ -80,6 +81,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
       user:
         typeof review.user === "object" && review.user
           ? {
+              id: "_id" in review.user ? String(review.user._id) : "",
               userName:
                 "userName" in review.user
                   ? String(review.user.userName)
@@ -87,10 +89,14 @@ export async function loader({ params, request }: Route.LoaderArgs) {
               avatar:
                 "avatar" in review.user ? String(review.user.avatar || "") : "",
             }
-          : { userName: "Anonymous", avatar: "" },
+          : { id: "", userName: "Anonymous", avatar: "" },
     }));
 
     return {
+      user: {
+        id: user._id.toString(),
+        userName: user.userName,
+      },
       book: {
         ...book,
         id: book._id.toString(),
@@ -112,6 +118,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
 export default function Book({ loaderData }: Route.ComponentProps) {
   const navigate = useNavigate();
   const {
+    user,
     book,
     isSaved,
     userAvatar,
@@ -286,12 +293,30 @@ export default function Book({ loaderData }: Route.ComponentProps) {
                   {review.description}
                 </p>
 
-                <button
-                  type="button"
-                  className="mt-3 inline-flex items-center gap-1.5 text-sm text-black/75"
-                >
-                  <ThumbsUp size={15} />({review.likes?.length || 0})
-                </button>
+                <div className="mt-3 flex gap-2 items-center justify-between">
+                  <button
+                    type="button"
+                    className="inline-flex items-center gap-1.5 text-sm text-black/75"
+                  >
+                    <ThumbsUp size={16} />({review.likes?.length || 0})
+                  </button>
+
+                  {review.user.id === user.id && (
+                    <Form
+                      method="post"
+                      action={`/profile/delete-review/${review.id}`}
+                      className="flex items-center"
+                    >
+                      <button
+                        type="submit"
+                        aria-label="Delete review"
+                        className="inline-flex items-center gap-1.5 text-sm text-black/75"
+                      >
+                        <Trash2 size={16} />
+                      </button>
+                    </Form>
+                  )}
+                </div>
               </div>
             </div>
           </article>
