@@ -77,6 +77,7 @@ export default function Profile({ loaderData }: Route.ComponentProps) {
       </div>
 
       <div className="mt-8 grid grid-cols-3 gap-4 text-center">
+        {/* TODO - fetch real review count when review model is done */}
         <div>
           <p className="text-xl font-semibold">4</p>
           <p className="text-sm text-black/70">Reviews</p>

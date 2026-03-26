@@ -1,4 +1,4 @@
-import { Link, redirect, useNavigate } from "react-router";
+import { Form, Link, redirect, useNavigate } from "react-router";
 import type { Route } from "./+types/book";
 import BookModel from "../../db/models/Book";
 import {
@@ -10,13 +10,13 @@ import {
 import BookSwiper from "~/components/BookSwiper";
 import {
   Bookmark,
-  BookmarkCheck,
   BookOpenText,
   ChevronLeft,
   Sparkles,
   Star,
 } from "lucide-react";
 import { requireUser } from "~/services/auth.server";
+import User from "~/db/models/User";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -27,7 +27,7 @@ export function meta({}: Route.MetaArgs) {
 
 export async function loader({ params, request }: Route.LoaderArgs) {
   try {
-    await requireUser(request);
+    const user = await requireUser(request);
     const book = await BookModel.findById(params.bookId).lean();
 
     if (!book) {
@@ -59,7 +59,12 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     }));
 
     // TODO: Implement saved books functionality and replace this with actual check
-    const isSaved = false;
+
+    const userData = await User.findById(user._id).select("savedBooks").lean();
+    const isSaved =
+      userData?.savedBooks?.some(
+        (savedBookId) => savedBookId.toString() === book._id.toString(),
+      ) ?? false;
 
     return {
       book: {
@@ -92,12 +97,16 @@ export default function Book({ loaderData }: Route.ComponentProps) {
         >
           <ChevronLeft />
         </button>
-        <button
-          className="cursor-pointer"
-          aria-label={isSaved ? "Remove from saved" : "Save book"}
-        >
-          {isSaved ? <BookmarkCheck /> : <Bookmark />}
-        </button>
+        <Form method="post" action="/profile/save-book">
+          <input type="hidden" name="bookId" value={book.id} />
+          <button
+            type="submit"
+            className="cursor-pointer"
+            aria-label={isSaved ? "Remove from saved" : "Save book"}
+          >
+            {isSaved ? <Bookmark fill="black" /> : <Bookmark />}
+          </button>
+        </Form>
       </div>
 
       <section className="flex flex-col items-center border-b border-black/80 pb-4">
