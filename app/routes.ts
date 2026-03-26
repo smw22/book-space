@@ -4,6 +4,7 @@ export default [
   route("/", "routes/appLayout.tsx", [
     index("routes/frontpage.tsx"),
     route("login", "routes/login.tsx"),
+    route("logout", "routes/logout.tsx"),
     route("register", "routes/register.tsx"),
     route("unauthorized", "routes/unauthorized.tsx"),
 

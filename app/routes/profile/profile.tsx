@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { Link, redirect } from "react-router";
 import { requireOwner } from "~/services/auth.server";
+import { Form } from "react-router";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -133,12 +134,14 @@ export default function Profile({ loaderData }: Route.ComponentProps) {
         </Link>
       </div>
 
-      <button
-        type="button"
-        className="mx-auto mt-10 w-32 rounded-lg bg-primary-brown px-4 py-2 text-sm font-medium text-white"
-      >
-        Log Out
-      </button>
+      <Form method="post" action="/logout" className="mx-auto">
+        <button
+          type="submit"
+          className="mt-10 w-32 rounded-lg bg-primary-brown px-4 py-2 text-sm font-medium text-white cursor-pointer"
+        >
+          Log Out
+        </button>
+      </Form>
     </section>
   );
 }
