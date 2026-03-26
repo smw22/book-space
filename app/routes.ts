@@ -5,6 +5,7 @@ export default [
     index("routes/frontpage.tsx"),
     route("login", "routes/login.tsx"),
     route("register", "routes/register.tsx"),
+    route("unauthorized", "routes/unauthorized.tsx"),
 
     route("home", "routes/home/home.tsx"),
     route("home/books/popular", "routes/home/popular-books.tsx"),

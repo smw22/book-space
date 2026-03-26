@@ -3,6 +3,7 @@ import BookCard from "../../components/BookCard";
 import HomeHeader from "../../components/Homeheader";
 import type { Route } from "./+types/short-books";
 import { requireUser } from "~/services/auth.server";
+import { redirect } from "react-router";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -12,20 +13,27 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export async function loader({ request }: Route.LoaderArgs) {
-  await requireUser(request);
+  try {
+    await requireUser(request);
 
-  const shortBooks = await Book.find({
-    pageCount: { $lte: 300 },
-  })
-    .limit(15)
-    .lean();
+    const shortBooks = await Book.find({
+      pageCount: { $lte: 300 },
+    })
+      .limit(15)
+      .lean();
 
-  return {
-    shortBooks: shortBooks.map((book) => ({
-      ...book,
-      id: book._id.toString(),
-    })),
-  };
+    return {
+      shortBooks: shortBooks.map((book) => ({
+        ...book,
+        id: book._id.toString(),
+      })),
+    };
+  } catch (error) {
+    if (error instanceof Response && error.status === 401) {
+      throw redirect("/unauthorized");
+    }
+    throw error;
+  }
 }
 
 export default function ShortBooks({ loaderData }: Route.ComponentProps) {

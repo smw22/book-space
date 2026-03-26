@@ -3,6 +3,7 @@ import BookCard from "../../components/BookCard";
 import HomeHeader from "../../components/Homeheader";
 import type { Route } from "./+types/book-genre";
 import { requireUser } from "~/services/auth.server";
+import { redirect } from "react-router";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -12,27 +13,34 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export async function loader({ params, request }: Route.LoaderArgs) {
-  await requireUser(request);
+  try {
+    await requireUser(request);
 
-  const genreType = params.genreType;
+    const genreType = params.genreType;
 
-  if (!genreType) {
-    throw new Response("Genre not found", { status: 400 });
+    if (!genreType) {
+      throw new Response("Genre not found", { status: 400 });
+    }
+
+    const books = await Book.find({
+      genres: { $elemMatch: { $regex: `^${genreType}$`, $options: "i" } },
+    })
+      .limit(15)
+      .lean();
+
+    return {
+      books: books.map((book) => ({
+        ...book,
+        id: book._id.toString(),
+      })),
+      genreType,
+    };
+  } catch (error) {
+    if (error instanceof Response && error.status === 401) {
+      throw redirect("/unauthorized");
+    }
+    throw error;
   }
-
-  const books = await Book.find({
-    genres: { $elemMatch: { $regex: `^${genreType}$`, $options: "i" } },
-  })
-    .limit(15)
-    .lean();
-
-  return {
-    books: books.map((book) => ({
-      ...book,
-      id: book._id.toString(),
-    })),
-    genreType,
-  };
 }
 
 export default function BookGenre({ loaderData }: Route.ComponentProps) {

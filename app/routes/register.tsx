@@ -76,12 +76,6 @@ export default function Register({ actionData }: Route.ComponentProps) {
         Welcome, Sign up to continue
       </h1>
 
-      {actionData?.error ? (
-        <div className="text-red-500 p-1" role="alert">
-          {actionData.error}
-        </div>
-      ) : null}
-
       <Form method="post" className="flex flex-1 flex-col gap-4">
         <div className="flex flex-col">
           <label htmlFor="email" className="text-sm md:text-base">
@@ -149,6 +143,12 @@ export default function Register({ actionData }: Route.ComponentProps) {
             className="border border-black p-3 rounded-lg"
           />
         </div>
+
+        {actionData?.error ? (
+          <div className="text-red-500 p-1" role="alert">
+            {actionData.error}
+          </div>
+        ) : null}
 
         <button
           type="submit"

@@ -3,6 +3,7 @@ import {
   Form,
   NavLink,
   Outlet,
+  redirect,
   useNavigation,
   useSearchParams,
   useSubmit,
@@ -21,71 +22,78 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export async function loader({ request }: Route.LoaderArgs) {
-  await requireUser(request);
+  try {
+    await requireUser(request);
 
-  const url = new URL(request.url);
-  const q = url.searchParams.get("q")?.trim() || "";
-  const moods = url.searchParams.getAll("moods");
-  const releaseBefore = url.searchParams.get("releaseBefore")?.trim();
-  const releaseAfter = url.searchParams.get("releaseAfter")?.trim();
-  const releaseExact = url.searchParams.get("releaseExact")?.trim();
-  const pagesMin = url.searchParams.get("pagesMin")?.trim();
-  const pagesMax = url.searchParams.get("pagesMax")?.trim();
+    const url = new URL(request.url);
+    const q = url.searchParams.get("q")?.trim() || "";
+    const moods = url.searchParams.getAll("moods");
+    const releaseBefore = url.searchParams.get("releaseBefore")?.trim();
+    const releaseAfter = url.searchParams.get("releaseAfter")?.trim();
+    const releaseExact = url.searchParams.get("releaseExact")?.trim();
+    const pagesMin = url.searchParams.get("pagesMin")?.trim();
+    const pagesMax = url.searchParams.get("pagesMax")?.trim();
 
-  const searchFilter = q
-    ? {
-        $or: [
-          { title: { $regex: q, $options: "i" } },
-          { author: { $regex: q, $options: "i" } },
-        ],
-      }
-    : {};
+    const searchFilter = q
+      ? {
+          $or: [
+            { title: { $regex: q, $options: "i" } },
+            { author: { $regex: q, $options: "i" } },
+          ],
+        }
+      : {};
 
-  // TODO - Add checks to ensure that the release year and page count filters are valid numbers before using them in the query.
-  const moodFilter = moods.length > 0 ? { moods: { $in: moods } } : {};
-  const releaseBeforeFilter = releaseBefore
-    ? { releaseYear: { $lte: parseInt(releaseBefore) } }
-    : {};
-  const releaseAfterFilter = releaseAfter
-    ? { releaseYear: { $gte: parseInt(releaseAfter) } }
-    : {};
-  const releaseExactFilter = releaseExact
-    ? { releaseYear: parseInt(releaseExact) }
-    : {};
-  const pagesMinFilter = pagesMin
-    ? { pageCount: { $gte: parseInt(pagesMin) } }
-    : {};
-  const pagesMaxFilter = pagesMax
-    ? { pageCount: { $lte: parseInt(pagesMax) } }
-    : {};
+    // TODO - Add checks to ensure that the release year and page count filters are valid numbers before using them in the query.
+    const moodFilter = moods.length > 0 ? { moods: { $in: moods } } : {};
+    const releaseBeforeFilter = releaseBefore
+      ? { releaseYear: { $lte: parseInt(releaseBefore) } }
+      : {};
+    const releaseAfterFilter = releaseAfter
+      ? { releaseYear: { $gte: parseInt(releaseAfter) } }
+      : {};
+    const releaseExactFilter = releaseExact
+      ? { releaseYear: parseInt(releaseExact) }
+      : {};
+    const pagesMinFilter = pagesMin
+      ? { pageCount: { $gte: parseInt(pagesMin) } }
+      : {};
+    const pagesMaxFilter = pagesMax
+      ? { pageCount: { $lte: parseInt(pagesMax) } }
+      : {};
 
-  const booksRaw = await Book.find({
-    ...searchFilter,
-    ...moodFilter,
-    ...releaseBeforeFilter,
-    ...releaseAfterFilter,
-    ...releaseExactFilter,
-    ...pagesMinFilter,
-    ...pagesMaxFilter,
-  })
-    .limit(15)
-    .lean();
+    const booksRaw = await Book.find({
+      ...searchFilter,
+      ...moodFilter,
+      ...releaseBeforeFilter,
+      ...releaseAfterFilter,
+      ...releaseExactFilter,
+      ...pagesMinFilter,
+      ...pagesMaxFilter,
+    })
+      .limit(15)
+      .lean();
 
-  const books = booksRaw.map((book) => ({
-    ...book,
-    id: book._id.toString(),
-  }));
+    const books = booksRaw.map((book) => ({
+      ...book,
+      id: book._id.toString(),
+    }));
 
-  return {
-    q,
-    moods,
-    releaseBefore,
-    releaseAfter,
-    releaseExact,
-    pagesMin,
-    pagesMax,
-    books,
-  };
+    return {
+      q,
+      moods,
+      releaseBefore,
+      releaseAfter,
+      releaseExact,
+      pagesMin,
+      pagesMax,
+      books,
+    };
+  } catch (error) {
+    if (error instanceof Response && error.status === 401) {
+      throw redirect("/unauthorized");
+    }
+    throw error;
+  }
 }
 
 export default function Search({ loaderData }: Route.ComponentProps) {

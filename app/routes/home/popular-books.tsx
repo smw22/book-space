@@ -3,6 +3,7 @@ import BookCard from "../../components/BookCard";
 import HomeHeader from "../../components/Homeheader";
 import type { Route } from "./+types/popular-books";
 import { requireUser } from "~/services/auth.server";
+import { redirect } from "react-router";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -12,21 +13,28 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export async function loader({ request }: Route.LoaderArgs) {
-  await requireUser(request);
+  try {
+    await requireUser(request);
 
-  const popularBooks = await Book.find({
-    ratingsCount: { $gte: 500 },
-  })
-    .sort({ ratingsCount: -1, rating: -1 })
-    .limit(15)
-    .lean();
+    const popularBooks = await Book.find({
+      ratingsCount: { $gte: 500 },
+    })
+      .sort({ ratingsCount: -1, rating: -1 })
+      .limit(15)
+      .lean();
 
-  return {
-    popularBooks: popularBooks.map((book) => ({
-      ...book,
-      id: book._id.toString(),
-    })),
-  };
+    return {
+      popularBooks: popularBooks.map((book) => ({
+        ...book,
+        id: book._id.toString(),
+      })),
+    };
+  } catch (error) {
+    if (error instanceof Response && error.status === 401) {
+      throw redirect("/unauthorized");
+    }
+    throw error;
+  }
 }
 
 export default function PopularBooks({ loaderData }: Route.ComponentProps) {

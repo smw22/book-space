@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router";
+import { Link, redirect, useNavigate } from "react-router";
 import type { Route } from "./+types/book";
 import BookModel from "../../db/models/Book";
 import {
@@ -26,49 +26,56 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export async function loader({ params, request }: Route.LoaderArgs) {
-  await requireUser(request);
-  const book = await BookModel.findById(params.bookId).lean();
+  try {
+    await requireUser(request);
+    const book = await BookModel.findById(params.bookId).lean();
 
-  if (!book) {
-    throw new Response("Book not found", { status: 404 });
-  }
+    if (!book) {
+      throw new Response("Book not found", { status: 404 });
+    }
 
-  const authorBooksRaw = await BookModel.find({
-    author: book.author,
-  })
-    .limit(10)
-    .lean();
+    const authorBooksRaw = await BookModel.find({
+      author: book.author,
+    })
+      .limit(10)
+      .lean();
 
-  const authorBooks = authorBooksRaw.map((book) => ({
-    ...book,
-    id: book._id.toString(),
-  }));
-
-  // TODO - Make this logic a bit more specific, find 2 or more genres that match
-  const similarBooksRaw = await BookModel.find({
-    genres: { $in: book.genres },
-    _id: { $ne: book._id },
-  })
-    .limit(10)
-    .lean();
-
-  const similarBooks = similarBooksRaw.map((book) => ({
-    ...book,
-    id: book._id.toString(),
-  }));
-
-  // TODO: Implement saved books functionality and replace this with actual check
-  const isSaved = false;
-
-  return {
-    book: {
+    const authorBooks = authorBooksRaw.map((book) => ({
       ...book,
       id: book._id.toString(),
-    },
-    isSaved,
-    authorBooks,
-    similarBooks,
-  };
+    }));
+
+    // TODO - Make this logic a bit more specific, find 2 or more genres that match
+    const similarBooksRaw = await BookModel.find({
+      genres: { $in: book.genres },
+      _id: { $ne: book._id },
+    })
+      .limit(10)
+      .lean();
+
+    const similarBooks = similarBooksRaw.map((book) => ({
+      ...book,
+      id: book._id.toString(),
+    }));
+
+    // TODO: Implement saved books functionality and replace this with actual check
+    const isSaved = false;
+
+    return {
+      book: {
+        ...book,
+        id: book._id.toString(),
+      },
+      isSaved,
+      authorBooks,
+      similarBooks,
+    };
+  } catch (error) {
+    if (error instanceof Response && error.status === 401) {
+      throw redirect("/unauthorized");
+    }
+    throw error;
+  }
 }
 
 export default function Book({ loaderData }: Route.ComponentProps) {

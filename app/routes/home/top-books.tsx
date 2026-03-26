@@ -3,6 +3,7 @@ import BookCard from "../../components/BookCard";
 import HomeHeader from "../../components/Homeheader";
 import type { Route } from "./+types/top-books";
 import { requireUser } from "~/services/auth.server";
+import { redirect } from "react-router";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -12,23 +13,30 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export async function loader({ request }: Route.LoaderArgs) {
-  await requireUser(request);
-  const currentYear = new Date().getUTCFullYear();
-  const startYear = currentYear - 9;
+  try {
+    await requireUser(request);
+    const currentYear = new Date().getUTCFullYear();
+    const startYear = currentYear - 9;
 
-  const topDecadeBooks = await Book.find({
-    releaseYear: { $gte: startYear, $lte: currentYear },
-  })
-    .sort({ rating: -1 })
-    .limit(10)
-    .lean();
+    const topDecadeBooks = await Book.find({
+      releaseYear: { $gte: startYear, $lte: currentYear },
+    })
+      .sort({ rating: -1 })
+      .limit(10)
+      .lean();
 
-  return {
-    topDecadeBooks: topDecadeBooks.map((book) => ({
-      ...book,
-      id: book._id.toString(),
-    })),
-  };
+    return {
+      topDecadeBooks: topDecadeBooks.map((book) => ({
+        ...book,
+        id: book._id.toString(),
+      })),
+    };
+  } catch (error) {
+    if (error instanceof Response && error.status === 401) {
+      throw redirect("/unauthorized");
+    }
+    throw error;
+  }
 }
 
 export default function TopDecadeBooks({ loaderData }: Route.ComponentProps) {
