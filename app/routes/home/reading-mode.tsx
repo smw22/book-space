@@ -1,5 +1,25 @@
 import { ChevronLeft } from "lucide-react";
-import { Link, useNavigate } from "react-router";
+import { Link, redirect, useNavigate } from "react-router";
+import type { Route } from "./+types/reading-mode";
+import { requireUser } from "~/services/auth.server";
+
+export function meta({}: Route.MetaArgs) {
+  return [
+    { title: "Reading Mode" },
+    { name: "description", content: "View books in reading mode." },
+  ];
+}
+
+export async function loader({ request }: Route.LoaderArgs) {
+  try {
+    await requireUser(request);
+  } catch (error) {
+    if (error instanceof Response && error.status === 401) {
+      throw redirect("/unauthorized");
+    }
+    throw error;
+  }
+}
 
 export default function ReadingMode() {
   const navigate = useNavigate();

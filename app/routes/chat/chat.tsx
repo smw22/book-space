@@ -1,5 +1,25 @@
 import { ChevronLeft } from "lucide-react";
-import { Link, useNavigate } from "react-router";
+import { Link, redirect, useNavigate } from "react-router";
+import type { Route } from "./+types/chat";
+import { requireUser } from "~/services/auth.server";
+
+export function meta({}: Route.MetaArgs) {
+  return [
+    { title: "Chat page" },
+    { name: "description", content: "Welcome to your chat page!" },
+  ];
+}
+
+export async function loader({ request }: Route.LoaderArgs) {
+  try {
+    await requireUser(request);
+  } catch (error) {
+    if (error instanceof Response && error.status === 401) {
+      throw redirect("/unauthorized");
+    }
+    throw error;
+  }
+}
 
 export default function Chat() {
   const navigate = useNavigate();

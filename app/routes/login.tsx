@@ -6,6 +6,13 @@ import type { Route } from "./+types/login";
 import { Link } from "react-router";
 import { ChevronLeft } from "lucide-react";
 
+export function meta({}: Route.MetaArgs) {
+  return [
+    { title: "Login page" },
+    { name: "description", content: "Welcome to your login page!" },
+  ];
+}
+
 export async function action({ request }: Route.ActionArgs) {
   try {
     // We call the method with the name of the strategy
@@ -106,7 +113,7 @@ export default function Login({ actionData }: Route.ComponentProps) {
         </button>
         <p className="text-sm text-muted-foreground">
           Don't have an account?{" "}
-          <Link to="/signup" className="underline text-blue-500">
+          <Link to="/register" className="underline text-blue-500">
             Sign up
           </Link>
         </p>

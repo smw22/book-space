@@ -5,6 +5,13 @@ import User from "../db/models/User";
 import { getSession } from "../services/session.server";
 import { ChevronLeft } from "lucide-react";
 
+export function meta({}: Route.MetaArgs) {
+  return [
+    { title: "Register page" },
+    { name: "description", content: "Welcome to your register page!" },
+  ];
+}
+
 export async function action({ request }: Route.ActionArgs) {
   try {
     const formData = await request.formData();

@@ -1,4 +1,15 @@
 import { Link } from "react-router";
+import type { Route } from "./+types/unauthorized";
+
+export function meta({}: Route.MetaArgs) {
+  return [
+    { title: "Unauthorized page" },
+    {
+      name: "description",
+      content: "You are not authorized to access this page.",
+    },
+  ];
+}
 
 export default function Unauthorized() {
   return (

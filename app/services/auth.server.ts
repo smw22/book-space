@@ -73,21 +73,26 @@ export async function requireOwner(
   params: { userId: string },
 ) {
   const session = await getSession(request.headers.get("cookie"));
-  const currentUserId = session.get("user")._id;
+  const sessionUser = session.get("user");
 
-  const user = await User.findById(params.userId);
-
-  if (!user) {
+  if (!sessionUser?._id) {
     throw new Response("You must be signed in to view this page.", {
       status: 401,
       statusText: "Unauthorized",
     });
   }
 
-  if (user && user._id.toString() !== currentUserId) {
+  const currentUserId = sessionUser._id;
+  const user = await User.findById(params.userId);
+
+  if (!user) {
+    throw new Response("User not found.", { status: 404 });
+  }
+
+  if (user._id.toString() !== currentUserId) {
     throw new Response("You do not have permission to view this page.", {
-      status: 401,
-      statusText: "Unauthorized",
+      status: 403,
+      statusText: "Forbidden",
     });
   }
 

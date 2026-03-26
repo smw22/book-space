@@ -7,6 +7,13 @@ import BookCard from "~/components/BookCard";
 import User from "~/db/models/User";
 import type { AppLayoutContext } from "~/types/save-context";
 
+export function meta({}: Route.MetaArgs) {
+  return [
+    { title: "Saved Books" },
+    { name: "description", content: "View your saved books." },
+  ];
+}
+
 export async function loader({ request, params }: Route.LoaderArgs) {
   try {
     await requireOwner(request, params);
