@@ -121,19 +121,12 @@ Implementation notes:
 
 ## Deployment
 
-- Live URL: add deployed URL here
-- Platform: Render (or alternative)
+- Live URL: (https://awu-exam-smw22.onrender.com)
+- Platform: Render
 
 ## Test Users
 
-Add credentials used by examiners:
+### User
 
-1. User A
-
-- Email: your_test_email_1
-- Password: your_test_password_1
-
-2. User B
-
-- Email: your_test_email_2
-- Password: your_test_password_2
+- Email: test@test.com
+- Password: admin123
