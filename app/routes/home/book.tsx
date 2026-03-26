@@ -174,13 +174,13 @@ export default function Book({ loaderData }: Route.ComponentProps) {
 
         <div className="flex justify-center mt-4 gap-2 w-full">
           <Link
-            to={`/reading-mode/${book.id}`}
+            to="/home/reading-mode"
             className="mt-auto w-full md:w-fit text-center py-2 px-4 cursor-pointer border-2 border-primary-brown rounded-lg font-semibold text-sm hover:bg-primary-brown hover:text-white transition-colors"
           >
             Reading mode
           </Link>
           <Link
-            to={`/chat/${book.id}`}
+            to="/chat"
             className="mt-auto w-full md:w-fit text-center py-2 px-4 cursor-pointer border-2 border-primary-brown rounded-lg font-semibold text-sm hover:bg-primary-brown hover:text-white transition-colors"
           >
             Join the chat

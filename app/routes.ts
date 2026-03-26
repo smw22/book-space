@@ -14,6 +14,7 @@ export default [
     route("home/books/top", "routes/home/top-books.tsx"),
     route("home/books/:genreType", "routes/home/book-genre.tsx"),
     route("home/book/:bookId", "routes/home/book.tsx"),
+    route("home/reading-mode", "routes/home/reading-mode.tsx"),
 
     route("home/search", "routes/home/search/searchLayout.tsx", [
       index("routes/home/search/search-genre.tsx"),
@@ -29,5 +30,9 @@ export default [
       "routes/profile/delete-review.tsx",
     ),
     route("profile/like-review/:reviewId", "routes/profile/like-review.tsx"),
+
+    route("chat", "routes/chat/chat.tsx"),
+
+    route("stats", "routes/stats/stats.tsx"),
   ]),
 ] satisfies RouteConfig;
