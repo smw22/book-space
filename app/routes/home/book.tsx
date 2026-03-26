@@ -12,11 +12,15 @@ import {
   Bookmark,
   BookOpenText,
   ChevronLeft,
+  Send,
   Sparkles,
   Star,
+  ThumbsUp,
 } from "lucide-react";
 import { requireUser } from "~/services/auth.server";
 import User from "~/db/models/User";
+import Review from "~/db/models/Review";
+import { formatReviewDate } from "~/utils/formatDates";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -29,6 +33,10 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   try {
     const user = await requireUser(request);
     const book = await BookModel.findById(params.bookId).lean();
+    const reviews = await Review.find({ book: params.bookId })
+      .populate("user", "userName avatar")
+      .sort({ createdAt: -1 })
+      .lean();
 
     if (!book) {
       throw new Response("Book not found", { status: 404 });
@@ -58,13 +66,29 @@ export async function loader({ params, request }: Route.LoaderArgs) {
       id: book._id.toString(),
     }));
 
-    // TODO: Implement saved books functionality and replace this with actual check
-
-    const userData = await User.findById(user._id).select("savedBooks").lean();
+    const userData = await User.findById(user._id)
+      .select(["savedBooks", "avatar"])
+      .lean();
     const isSaved =
       userData?.savedBooks?.some(
         (savedBookId) => savedBookId.toString() === book._id.toString(),
       ) ?? false;
+
+    const reviewsWithUserData = reviews.map((review) => ({
+      ...review,
+      id: review._id.toString(),
+      user:
+        typeof review.user === "object" && review.user
+          ? {
+              userName:
+                "userName" in review.user
+                  ? String(review.user.userName)
+                  : "Anonymous",
+              avatar:
+                "avatar" in review.user ? String(review.user.avatar || "") : "",
+            }
+          : { userName: "Anonymous", avatar: "" },
+    }));
 
     return {
       book: {
@@ -72,8 +96,10 @@ export async function loader({ params, request }: Route.LoaderArgs) {
         id: book._id.toString(),
       },
       isSaved,
+      userAvatar: userData?.avatar ?? "",
       authorBooks,
       similarBooks,
+      reviewsWithUserData,
     };
   } catch (error) {
     if (error instanceof Response && error.status === 401) {
@@ -85,7 +111,14 @@ export async function loader({ params, request }: Route.LoaderArgs) {
 
 export default function Book({ loaderData }: Route.ComponentProps) {
   const navigate = useNavigate();
-  const { book, isSaved, authorBooks, similarBooks } = loaderData;
+  const {
+    book,
+    isSaved,
+    userAvatar,
+    authorBooks,
+    similarBooks,
+    reviewsWithUserData,
+  } = loaderData;
 
   return (
     <>
@@ -197,7 +230,73 @@ export default function Book({ loaderData }: Route.ComponentProps) {
         <BookSwiper books={similarBooks} />
       </section>
 
-      {/* TODO - Add reviews section when I add reviews to the database */}
+      <section>
+        <div className="flex justify-between py-2">
+          <h2 className="font-sans font-semibold text-xl">Reviews</h2>
+        </div>
+
+        <div className="flex items-center gap-2 pb-2">
+          <img
+            src={userAvatar || "https://placehold.net/avatar.png"}
+            alt="Your avatar"
+            className="w-9 h-9 rounded-full object-cover border border-black/30 shrink-0"
+          />
+
+          <Form
+            method="post"
+            action={`/profile/add-review/${book.id}`}
+            className="flex items-center gap-2 flex-1"
+          >
+            <input type="hidden" name="bookId" value={book.id} />
+            <input
+              type="text"
+              name="description"
+              placeholder="Write a review"
+              className="flex-1 h-10 rounded-lg border border-black/50 bg-transparent px-3 text-sm outline-none focus:ring-1 focus:ring-black/40"
+            />
+            <button
+              type="submit"
+              aria-label="Submit review"
+              className="cursor-pointer"
+            >
+              <Send size={20} />
+            </button>
+          </Form>
+        </div>
+        {reviewsWithUserData.map((review) => (
+          <article key={review.id} className="border-b border-black/10 py-4">
+            <div className="flex items-start gap-3">
+              <img
+                src={review.user.avatar || "https://placehold.net/avatar.png"}
+                alt={review.user.userName || "User avatar"}
+                className="w-9 h-9 rounded-full object-cover border border-black/30 shrink-0"
+              />
+
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="font-semibold text-base leading-none">
+                    {review.user.userName}
+                  </p>
+                  <p className="text-xs text-black/55 whitespace-nowrap">
+                    {formatReviewDate(review.createdAt)}
+                  </p>
+                </div>
+
+                <p className="mt-2 text-base leading-relaxed text-black/85">
+                  {review.description}
+                </p>
+
+                <button
+                  type="button"
+                  className="mt-3 inline-flex items-center gap-1.5 text-sm text-black/75"
+                >
+                  <ThumbsUp size={15} />({review.likes?.length || 0})
+                </button>
+              </div>
+            </div>
+          </article>
+        ))}
+      </section>
     </>
   );
 }
