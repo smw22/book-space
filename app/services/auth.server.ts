@@ -47,6 +47,13 @@ authenticator.use(
 
 // Helper functions
 
+export async function getUser(request: Request) {
+  const session = await getSession(request.headers.get("cookie"));
+  const userId = session.get("user")?._id;
+  if (!userId) return null;
+  return userId;
+}
+
 export async function requireUser(request: Request) {
   const session = await getSession(request.headers.get("cookie"));
   const user = session.get("user");

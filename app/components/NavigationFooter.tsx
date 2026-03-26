@@ -1,7 +1,11 @@
 import { BarChart3, Home, MessageCircle, User } from "lucide-react";
 import { NavLink } from "react-router";
 
-export default function NavigationFooter() {
+export default function NavigationFooter({
+  userId,
+}: {
+  userId: string | null;
+}) {
   return (
     <footer className="fixed inset-x-0 bottom-0 z-50 max-w-5xl m-auto border-t border-black/20 bg-secondary-grey-1">
       <nav className="mx-auto grid w-full max-w-5xl grid-cols-4 px-6 py-2">
@@ -46,7 +50,7 @@ export default function NavigationFooter() {
         </NavLink>
 
         <NavLink
-          to="/profile"
+          to={`/profile/${userId}`}
           className={({ isActive }) =>
             `flex min-h-12 items-center justify-center ${
               isActive ? "black" : ""

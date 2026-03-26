@@ -1,8 +1,20 @@
 import { Outlet, useLocation } from "react-router";
 import FrontpageFooter from "../components/FrontpageFooter";
 import NavigationFooter from "../components/NavigationFooter";
+import type { Route } from "./+types/appLayout";
+import { getUser } from "~/services/auth.server";
 
-export default function AppLayout() {
+export async function loader({ request }: Route.LoaderArgs) {
+  try {
+    const userId = await getUser(request);
+    return { userId };
+  } catch (error) {
+    throw error;
+  }
+}
+
+export default function AppLayout({ loaderData }: Route.ComponentProps) {
+  const { userId } = loaderData;
   const location = useLocation();
 
   return (
@@ -17,7 +29,7 @@ export default function AppLayout() {
       location.pathname === "/register" ? (
         <FrontpageFooter />
       ) : (
-        <NavigationFooter />
+        <NavigationFooter userId={userId} />
       )}
     </>
   );
