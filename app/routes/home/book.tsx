@@ -207,7 +207,7 @@ export default function Book({ loaderData }: Route.ComponentProps) {
       </section>
 
       <section className="pt-3 mb-4">
-        <Accordion type="single" collapsible defaultValue="item-1">
+        <Accordion type="single" collapsible>
           <AccordionItem value="item-1">
             <AccordionTrigger className="items-start gap-3 py-0 group underline">
               <div className="min-w-0 flex-1 text-left">
