@@ -2,6 +2,7 @@ import Book from "../../db/models/Book";
 import BookCard from "../../components/BookCard";
 import HomeHeader from "../../components/Homeheader";
 import type { Route } from "./+types/top-books";
+import { requireUser } from "~/services/auth.server";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -10,7 +11,8 @@ export function meta({}: Route.MetaArgs) {
   ];
 }
 
-export async function loader() {
+export async function loader({ request }: Route.LoaderArgs) {
+  await requireUser(request);
   const currentYear = new Date().getUTCFullYear();
   const startYear = currentYear - 9;
 

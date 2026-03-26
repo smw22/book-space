@@ -16,6 +16,7 @@ import {
   Sparkles,
   Star,
 } from "lucide-react";
+import { requireUser } from "~/services/auth.server";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -24,7 +25,8 @@ export function meta({}: Route.MetaArgs) {
   ];
 }
 
-export async function loader({ params }: Route.LoaderArgs) {
+export async function loader({ params, request }: Route.LoaderArgs) {
+  await requireUser(request);
   const book = await BookModel.findById(params.bookId).lean();
 
   if (!book) {

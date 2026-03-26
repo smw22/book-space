@@ -2,6 +2,7 @@ import Book from "../../db/models/Book";
 import BookCard from "../../components/BookCard";
 import HomeHeader from "../../components/Homeheader";
 import type { Route } from "./+types/book-genre";
+import { requireUser } from "~/services/auth.server";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -10,7 +11,9 @@ export function meta({}: Route.MetaArgs) {
   ];
 }
 
-export async function loader({ params }: Route.LoaderArgs) {
+export async function loader({ params, request }: Route.LoaderArgs) {
+  await requireUser(request);
+
   const genreType = params.genreType;
 
   if (!genreType) {

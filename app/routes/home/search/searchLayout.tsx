@@ -11,6 +11,7 @@ import Book from "../../../db/models/Book";
 import type { Route } from "./+types/searchLayout";
 import { useEffect, useState } from "react";
 import BookCard from "~/components/BookCard";
+import { requireUser } from "~/services/auth.server";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -20,6 +21,8 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export async function loader({ request }: Route.LoaderArgs) {
+  await requireUser(request);
+
   const url = new URL(request.url);
   const q = url.searchParams.get("q")?.trim() || "";
   const moods = url.searchParams.getAll("moods");
