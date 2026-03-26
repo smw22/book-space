@@ -28,5 +28,6 @@ export default [
       "profile/delete-review/:reviewId",
       "routes/profile/delete-review.tsx",
     ),
+    route("profile/like-review/:reviewId", "routes/profile/like-review.tsx"),
   ]),
 ] satisfies RouteConfig;

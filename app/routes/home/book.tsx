@@ -78,6 +78,10 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     const reviewsWithUserData = reviews.map((review) => ({
       ...review,
       id: review._id.toString(),
+      isLikedByCurrentUser:
+        review.likes?.some(
+          (likedUserId) => likedUserId.toString() === user._id.toString(),
+        ) ?? false,
       user:
         typeof review.user === "object" && review.user
           ? {
@@ -294,12 +298,21 @@ export default function Book({ loaderData }: Route.ComponentProps) {
                 </p>
 
                 <div className="mt-3 flex gap-2 items-center justify-between">
-                  <button
-                    type="button"
-                    className="inline-flex items-center gap-1.5 text-sm text-black/75"
+                  <Form
+                    method="post"
+                    action={`/profile/like-review/${review.id}`}
                   >
-                    <ThumbsUp size={16} />({review.likes?.length || 0})
-                  </button>
+                    <button
+                      type="submit"
+                      className="inline-flex items-center gap-1.5 text-sm text-black/75"
+                    >
+                      <ThumbsUp
+                        size={16}
+                        fill={review.isLikedByCurrentUser ? "black" : "none"}
+                      />
+                      ({review.likes?.length || 0})
+                    </button>
+                  </Form>
 
                   {review.user.id === user.id && (
                     <Form
