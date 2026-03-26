@@ -1,4 +1,4 @@
-import { Form, Link, redirect, useNavigate } from "react-router";
+import { Form, Link, redirect, useFetcher, useNavigate } from "react-router";
 import type { Route } from "./+types/book";
 import BookModel from "../../db/models/Book";
 import {
@@ -121,6 +121,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
 
 export default function Book({ loaderData }: Route.ComponentProps) {
   const navigate = useNavigate();
+  const fetcher = useFetcher();
   const {
     user,
     book,
@@ -253,7 +254,7 @@ export default function Book({ loaderData }: Route.ComponentProps) {
             className="w-9 h-9 rounded-full object-cover border border-black/30 shrink-0"
           />
 
-          <Form
+          <fetcher.Form
             method="post"
             action={`/profile/add-review/${book.id}`}
             className="flex items-center gap-2 flex-1"
@@ -272,7 +273,7 @@ export default function Book({ loaderData }: Route.ComponentProps) {
             >
               <Send size={20} />
             </button>
-          </Form>
+          </fetcher.Form>
         </div>
         {reviewsWithUserData.map((review) => (
           <article key={review.id} className="border-b border-black/10 py-4">
@@ -298,7 +299,7 @@ export default function Book({ loaderData }: Route.ComponentProps) {
                 </p>
 
                 <div className="mt-3 flex gap-2 items-center justify-between">
-                  <Form
+                  <fetcher.Form
                     method="post"
                     action={`/profile/like-review/${review.id}`}
                   >
@@ -312,10 +313,10 @@ export default function Book({ loaderData }: Route.ComponentProps) {
                       />
                       ({review.likes?.length || 0})
                     </button>
-                  </Form>
+                  </fetcher.Form>
 
                   {review.user.id === user.id && (
-                    <Form
+                    <fetcher.Form
                       method="post"
                       action={`/profile/delete-review/${review.id}`}
                       className="flex items-center"
@@ -327,7 +328,7 @@ export default function Book({ loaderData }: Route.ComponentProps) {
                       >
                         <Trash2 size={16} />
                       </button>
-                    </Form>
+                    </fetcher.Form>
                   )}
                 </div>
               </div>
