@@ -42,7 +42,7 @@ export default function SavedBooks({ loaderData }: Route.ComponentProps) {
 
   return (
     <>
-      <HomeHeader title="Short Escapes" />
+      <HomeHeader title="Saved Books" />
       <div className="flex flex-col items-center">
         {savedBooks.map((book) => (
           <BookCard
