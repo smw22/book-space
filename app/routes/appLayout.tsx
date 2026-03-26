@@ -12,7 +12,13 @@ export default function AppLayout() {
       >
         <Outlet />
       </main>
-      {location.pathname === "/" ? <FrontpageFooter /> : <NavigationFooter />}
+      {location.pathname === "/" ||
+      location.pathname === "/login" ||
+      location.pathname === "/register" ? (
+        <FrontpageFooter />
+      ) : (
+        <NavigationFooter />
+      )}
     </>
   );
 }

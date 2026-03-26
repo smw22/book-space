@@ -12,7 +12,7 @@ export function meta({}: Route.MetaArgs) {
 
 export default function Frontpage() {
   return (
-    <main className="flex flex-col items-center max-w-5xl mx-auto md:shadow-lg">
+    <>
       <section className="w-full flex flex-col gap-20 justify-center items-center px-8 py-16">
         <h1 className="font-serif text-2xl">
           Dive in with Book Space, where books meet connection
@@ -21,7 +21,7 @@ export default function Frontpage() {
 
         <div className="flex flex-col gap-4 w-full md:w-fit md:flex-row justify-center items-center">
           <Link
-            to="/onboarding"
+            to="/register"
             className="font-sans font-semibold bg-primary-brown text-white px-4 py-2 rounded w-full md:w-fit text-center"
           >
             Get Started
@@ -116,7 +116,7 @@ export default function Frontpage() {
         </div>
         <div className="flex flex-col gap-4 w-full md:w-fit md:flex-row justify-center items-center">
           <Link
-            to="/onboarding"
+            to="/register"
             className="font-sans font-semibold bg-primary-brown text-white px-4 py-2 rounded w-full md:w-fit text-center"
           >
             Create account
@@ -129,6 +129,6 @@ export default function Frontpage() {
           </Link>
         </div>
       </section>
-    </main>
+    </>
   );
 }
