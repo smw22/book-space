@@ -1,5 +1,5 @@
-import { Bookmark, BookmarkCheck, Star } from "lucide-react";
-import { Link } from "react-router";
+import { Bookmark, Star } from "lucide-react";
+import { Form, Link } from "react-router";
 
 type Props = {
   id: string;
@@ -30,13 +30,20 @@ export default function BookCard({
       />
 
       <div className="flex-1 flex flex-col gap-2 relative">
-        {/* TODO - add save functionality and change heart icon based on isSaved prop */}
-        <button
-          className="absolute top-0 right-0 text-2xl text-primary-brown hover:scale-110 transition-transform"
-          aria-label={isSaved ? "Remove from saved" : "Save book"}
+        <Form
+          method="post"
+          action="/profile/save-book"
+          className="absolute top-0 right-0"
         >
-          {isSaved ? <BookmarkCheck /> : <Bookmark />}
-        </button>
+          <input type="hidden" name="bookId" value={id} />
+          <button
+            type="submit"
+            className="cursor-pointer"
+            aria-label={isSaved ? "Remove from saved" : "Save book"}
+          >
+            {isSaved ? <Bookmark fill="black" /> : <Bookmark />}
+          </button>
+        </Form>
         <h2 className="font-serif font-semibold text-xl line-clamp-2 pr-8">
           {title}
         </h2>

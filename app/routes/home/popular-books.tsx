@@ -3,7 +3,8 @@ import BookCard from "../../components/BookCard";
 import HomeHeader from "../../components/Homeheader";
 import type { Route } from "./+types/popular-books";
 import { requireUser } from "~/services/auth.server";
-import { redirect } from "react-router";
+import { redirect, useOutletContext } from "react-router";
+import type { AppLayoutContext } from "../../types/save-context";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -39,6 +40,10 @@ export async function loader({ request }: Route.LoaderArgs) {
 
 export default function PopularBooks({ loaderData }: Route.ComponentProps) {
   const { popularBooks } = loaderData;
+  const { savedBooksIds } = useOutletContext<AppLayoutContext>();
+  // NOTE - new Set creates a collection of unique values, so we can easily check if a book is saved or not by checking if the book id is in the set
+  // STUDY - quite efficient way (never used it) I have to read the complete docs
+  const savedSet = new Set(savedBooksIds);
 
   return (
     <>
@@ -58,7 +63,7 @@ export default function PopularBooks({ loaderData }: Route.ComponentProps) {
                     url: "https://placehold.net/400x600.png",
                   }
             }
-            isSaved={false}
+            isSaved={savedSet.has(book.id)}
           />
         ))}
       </div>

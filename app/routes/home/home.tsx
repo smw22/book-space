@@ -9,7 +9,6 @@ import BookSwiper from "../../components/BookSwiper";
 
 import { ChevronRight, Search } from "lucide-react";
 import Book from "../../db/models/Book";
-import NavigationFooter from "~/components/NavigationFooter";
 
 export function meta({}: Route.MetaArgs) {
   return [

@@ -21,5 +21,7 @@ export default [
     ]),
 
     route("profile/:userId", "routes/profile/profile.tsx"),
+    route("profile/saved-books/:userId", "routes/profile/saved-books.tsx"),
+    route("profile/save-book", "routes/profile/save-book.tsx"),
   ]),
 ] satisfies RouteConfig;

@@ -5,6 +5,7 @@ import {
   Outlet,
   redirect,
   useNavigation,
+  useOutletContext,
   useSearchParams,
   useSubmit,
 } from "react-router";
@@ -13,6 +14,7 @@ import type { Route } from "./+types/searchLayout";
 import { useEffect, useState } from "react";
 import BookCard from "~/components/BookCard";
 import { requireUser } from "~/services/auth.server";
+import type { AppLayoutContext } from "~/types/save-context";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -98,6 +100,8 @@ export async function loader({ request }: Route.LoaderArgs) {
 
 export default function Search({ loaderData }: Route.ComponentProps) {
   const { q, books } = loaderData;
+  const { savedBooksIds } = useOutletContext<AppLayoutContext>();
+  const savedSet = new Set(savedBooksIds);
 
   const submit = useSubmit();
   const navigation = useNavigation();
@@ -223,7 +227,7 @@ export default function Search({ loaderData }: Route.ComponentProps) {
                               url: "https://placehold.net/400x600.png",
                             }
                       }
-                      isSaved={false}
+                      isSaved={savedSet.has(book.id)}
                     />
                   </li>
                 ))}

@@ -1,19 +1,11 @@
 import { Link } from "react-router";
+import type { BookType } from "../types/swiper-book";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, A11y, Scrollbar } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/scrollbar";
-
-type BookType = {
-  id: string;
-  title: string;
-  slug: string;
-  coverImage?: { url: string } | null;
-  rating: number;
-  ratingsCount: number;
-};
 
 export default function BookSwiper({ books }: { books: BookType[] }) {
   return (

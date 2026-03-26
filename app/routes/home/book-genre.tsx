@@ -3,7 +3,8 @@ import BookCard from "../../components/BookCard";
 import HomeHeader from "../../components/Homeheader";
 import type { Route } from "./+types/book-genre";
 import { requireUser } from "~/services/auth.server";
-import { redirect } from "react-router";
+import { redirect, useOutletContext } from "react-router";
+import type { AppLayoutContext } from "~/types/save-context";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -45,6 +46,8 @@ export async function loader({ params, request }: Route.LoaderArgs) {
 
 export default function BookGenre({ loaderData }: Route.ComponentProps) {
   const { books, genreType } = loaderData;
+  const { savedBooksIds } = useOutletContext<AppLayoutContext>();
+  const savedSet = new Set(savedBooksIds);
 
   return (
     <>
@@ -64,7 +67,7 @@ export default function BookGenre({ loaderData }: Route.ComponentProps) {
                     url: "https://placehold.net/400x600.png",
                   }
             }
-            isSaved={false}
+            isSaved={savedSet.has(book.id)}
           />
         ))}
       </div>
