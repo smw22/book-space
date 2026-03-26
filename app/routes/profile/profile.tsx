@@ -116,7 +116,7 @@ export default function Profile({ loaderData }: Route.ComponentProps) {
         </button> */}
 
         <Link
-          to={`/profile/my-books/${userId}`}
+          to={`/profile/owned-books/${userId}`}
           type="button"
           className="flex w-full items-center gap-3 px-4 py-4 text-left hover:bg-black/5"
         >

@@ -43,6 +43,14 @@ export default function SavedBooks({ loaderData }: Route.ComponentProps) {
   return (
     <>
       <HomeHeader title="Saved Books" />
+      {savedBooks.length === 0 && (
+        <div className="mx-auto mt-16 max-w-md rounded-lg p-6 text-center">
+          <h2 className="mb-4 text-xl">No saved books yet.</h2>
+          <p className="text-sm text-black/70">
+            Start by saving some books to your profile!
+          </p>
+        </div>
+      )}
       <div className="flex flex-col items-center">
         {savedBooks.map((book) => (
           <BookCard

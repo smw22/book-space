@@ -22,6 +22,7 @@ export default [
     ]),
 
     route("profile/:userId", "routes/profile/profile.tsx"),
+    route("profile/owned-books/:userId", "routes/profile/owned-books.tsx"),
     route("profile/saved-books/:userId", "routes/profile/saved-books.tsx"),
     route("profile/save-book", "routes/profile/save-book.tsx"),
     route("profile/add-review/:bookId", "routes/profile/add-review.tsx"),
