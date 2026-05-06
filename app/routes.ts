@@ -13,8 +13,13 @@ export default [
     route("home/books/short", "routes/home/short-books.tsx"),
     route("home/books/top", "routes/home/top-books.tsx"),
     route("home/books/:genreType", "routes/home/book-genre.tsx"),
-    route("home/book/:bookId", "routes/home/book.tsx"),
     route("home/reading-mode", "routes/home/reading-mode.tsx"),
+
+    route("home/book/:bookId", "routes/home/book/book-details.tsx"),
+    route(
+      "home/book/:bookId/reading-mode",
+      "routes/home/book/book-reading-mode.tsx",
+    ),
 
     route("home/search", "routes/home/search/searchLayout.tsx", [
       index("routes/home/search/search-genre.tsx"),

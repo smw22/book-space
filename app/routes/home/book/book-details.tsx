@@ -1,12 +1,12 @@
 import { Form, Link, redirect, useFetcher, useNavigate } from "react-router";
-import type { Route } from "./+types/book";
-import BookModel from "../../db/models/Book";
+import type { Route } from "./+types/book-details";
+import BookModel from "~/db/models/Book";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "../../components/ui/accordion";
+} from "~/components/ui/accordion";
 import BookSwiper from "~/components/BookSwiper";
 import {
   Bookmark,
@@ -25,8 +25,8 @@ import { formatReviewDate } from "~/utils/formatDates";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "Book page" },
-    { name: "description", content: "Welcome to the book page!" },
+    { title: "Book details page" },
+    { name: "description", content: "Welcome to the book details page!" },
   ];
 }
 
@@ -174,7 +174,7 @@ export default function Book({ loaderData }: Route.ComponentProps) {
 
         <div className="flex justify-center mt-4 gap-2 w-full">
           <Link
-            to="/home/reading-mode"
+            to="reading-mode"
             className="mt-auto w-full md:w-fit text-center py-2 px-4 cursor-pointer border-2 border-primary-brown rounded-lg font-semibold text-sm hover:bg-primary-brown hover:text-white transition-colors"
           >
             Reading mode
